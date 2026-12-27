@@ -1,0 +1,125 @@
+-
+    gperm_groupid: '2'
+    gperm_itemid: '2'
+    gperm_modid: '44'
+    gperm_name: wgarticle_submit_catarticle
+-
+    gperm_groupid: '1'
+    gperm_itemid: '2'
+    gperm_modid: '44'
+    gperm_name: wgarticle_view_catarticle
+-
+    gperm_groupid: '3'
+    gperm_itemid: '2'
+    gperm_modid: '44'
+    gperm_name: wgarticle_view_catarticle
+-
+    gperm_groupid: '2'
+    gperm_itemid: '2'
+    gperm_modid: '44'
+    gperm_name: wgarticle_view_catarticle
+-
+    gperm_groupid: '1'
+    gperm_itemid: '2'
+    gperm_modid: '44'
+    gperm_name: wgarticle_submit_catarticle
+-
+    gperm_groupid: '1'
+    gperm_itemid: '2'
+    gperm_modid: '44'
+    gperm_name: wgarticle_approve_catarticle
+-
+    gperm_groupid: '3'
+    gperm_itemid: '1'
+    gperm_modid: '44'
+    gperm_name: wgarticle_view_catarticle
+-
+    gperm_groupid: '2'
+    gperm_itemid: '1'
+    gperm_modid: '44'
+    gperm_name: wgarticle_view_catarticle
+-
+    gperm_groupid: '1'
+    gperm_itemid: '1'
+    gperm_modid: '44'
+    gperm_name: wgarticle_view_catarticle
+-
+    gperm_groupid: '2'
+    gperm_itemid: '1'
+    gperm_modid: '44'
+    gperm_name: wgarticle_submit_catarticle
+-
+    gperm_groupid: '1'
+    gperm_itemid: '1'
+    gperm_modid: '44'
+    gperm_name: wgarticle_submit_catarticle
+-
+    gperm_groupid: '1'
+    gperm_itemid: '1'
+    gperm_modid: '44'
+    gperm_name: wgarticle_approve_catarticle
+-
+    gperm_groupid: '1'
+    gperm_itemid: '2'
+    gperm_modid: '44'
+    gperm_name: wgarticle_view_category
+-
+    gperm_groupid: '2'
+    gperm_itemid: '1'
+    gperm_modid: '44'
+    gperm_name: wgarticle_global
+-
+    gperm_groupid: '2'
+    gperm_itemid: '2'
+    gperm_modid: '44'
+    gperm_name: wgarticle_global
+-
+    gperm_groupid: '1'
+    gperm_itemid: '1'
+    gperm_modid: '44'
+    gperm_name: wgarticle_global
+-
+    gperm_groupid: '1'
+    gperm_itemid: '2'
+    gperm_modid: '44'
+    gperm_name: wgarticle_global
+-
+    gperm_groupid: '1'
+    gperm_itemid: '3'
+    gperm_modid: '44'
+    gperm_name: wgarticle_global
+-
+    gperm_groupid: '1'
+    gperm_itemid: '1'
+    gperm_modid: '44'
+    gperm_name: wgarticle_view_category
+-
+    gperm_groupid: '2'
+    gperm_itemid: '5'
+    gperm_modid: '44'
+    gperm_name: wgarticle_category
+-
+    gperm_groupid: '1'
+    gperm_itemid: '5'
+    gperm_modid: '44'
+    gperm_name: wgarticle_category
+-
+    gperm_groupid: '2'
+    gperm_itemid: '1'
+    gperm_modid: '44'
+    gperm_name: wgarticle_view_category
+-
+    gperm_groupid: '2'
+    gperm_itemid: '2'
+    gperm_modid: '44'
+    gperm_name: wgarticle_view_category
+-
+    gperm_groupid: '3'
+    gperm_itemid: '1'
+    gperm_modid: '44'
+    gperm_name: wgarticle_view_category
+-
+    gperm_groupid: '3'
+    gperm_itemid: '2'
+    gperm_modid: '44'
+    gperm_name: wgarticle_view_category
