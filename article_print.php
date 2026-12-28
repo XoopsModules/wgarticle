@@ -33,12 +33,18 @@ if (0 == $artId) {
     \redirect_header(\WGARTICLE_URL . '/index.php', 2, \_MD_WGARTICLE_INVALID_PARAM);
 }
 // Get Instance of Handler
-$articleHandler = $helper->getHandler('Article');
+$articleHandler    = $helper->getHandler('Article');
+$permissionHandler = $helper->getHandler('Permission');
+
 // Verify that the article is published
 $articleObj = $articleHandler->get($artId);
 if (!\is_object($articleObj)) {
     \redirect_header('article.php', 3, \_MD_WGARTICLE_INVALID_PARAM);
 }
+if (!$permissionHandler->getPermArticleView($articleObj->getVar('catid'))) {
+    \redirect_header('index.php', 3, \_MD_WGARTICLE_NO_PERM);
+}
+
 $useCategories = (bool)$helper->getConfig('use_categories');
 $categoryList  = $useCategories ? $categoryHandler->getCategoryList() : [];
 $articleList = $articleObj->getValuesArticle($categoryList);

@@ -28,6 +28,11 @@ require_once __DIR__ . '/header.php';
 $GLOBALS['xoopsOption']['template_main'] = 'wgarticle_category.tpl';
 require_once \XOOPS_ROOT_PATH . '/header.php';
 
+$useCategories = (bool)$helper->getConfig('use_categories');
+if (!$useCategories) {
+    die;
+}
+
 $op    = Request::getCmd('op', 'list');
 $catId = $categoryHandler->getCategoryId(Request::getInt('id'), Request::getString('category'));
 $start = Request::getInt('start');
@@ -44,7 +49,11 @@ $xoBreadcrumbs[] = ['title' => \_MD_WGARTICLE_INDEX, 'link' => 'index.php'];
 $categoryList  = $categoryHandler->getCategoryList();
 if ($catId > 0) {
     $xoBreadcrumbs[] = ['title' => \_MD_WGARTICLE_CATEGORIES, 'link' => 'category.php'];
-    $xoBreadcrumbs[] = ['title' => $categoryList[$catId]->getVar('name')];
+    if (in_array($catId, $categoryList)) {
+        $xoBreadcrumbs[] = ['title' => $categoryList[$catId]->getVar('name')];
+    } else {
+        $xoBreadcrumbs[] = ['title' => _MD_WGARTICLE_INVALID_CATID];
+    }
 } else {
     $xoBreadcrumbs[] = ['title' => \_MD_WGARTICLE_CATEGORIES];
 }

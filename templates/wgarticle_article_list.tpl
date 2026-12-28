@@ -47,5 +47,5 @@
     <{/if}>
 </div>
 <div class='col-sm-12 right'>
-    <a class='btn btn-success right' href='article.php?op=show&amp;article=<{$article.slug|default:false}>&amp;start=<{$start|default:0}>&amp;limit=<{$limit|default:0}>' title='<{$smarty.const._MD_WGARTICLE_DETAILS}>'><{$smarty.const._MD_WGARTICLE_DETAILS}></a>
+    <a class='btn btn-success right' href='article.php?op=show&article=<{$article.slug|default:false}>&start=<{$start|default:0}>&limit=<{$limit|default:0}>' title='<{$smarty.const._MD_WGARTICLE_DETAILS}>'><{$smarty.const._MD_WGARTICLE_DETAILS}></a>
 </div>

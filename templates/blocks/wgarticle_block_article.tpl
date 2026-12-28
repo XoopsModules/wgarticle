@@ -19,9 +19,9 @@
         <table class="table align-middle">
             <thead>
             <tr class="head">
-                <th class="center text-center"><{$smarty.const._MB_WGARTICLE_ART_TITLE}></th>
-                <th class="center text-center"><{$smarty.const._MB_WGARTICLE_ART_BODY}></th>
-                <th class="center text-center"><{$smarty.const._MB_WGARTICLE_ART_IMG}></th>
+                <th class="center text-center"><{$smarty.const._MD_WGARTICLE_ARTICLE_TITLE}></th>
+                <th class="center text-center"><{$smarty.const._MD_WGARTICLE_ARTICLE_BODY}></th>
+                <th class="center text-center"><{$smarty.const._MD_WGARTICLE_ARTICLE_IMAGE}></th>
                 <th>&nbsp;</th>
             </tr>
             </thead>
@@ -37,7 +37,7 @@
                         <{/if}>
                     </td>
                     <td class="center text-center">
-                        <a href="<{$wgarticle_url|default:''|escape:'html'}>/article.php?op=show&amp;article=<{$article.slug|default:''|escape:'url'}>" title="<{$smarty.const._MB_WGARTICLE_ARTICLE_GOTO|escape:'html'}>"><{$smarty.const._MB_WGARTICLE_ARTICLE_GOTO|escape:'html'}></a>
+                        <a href="<{$wgarticle_url|default:''|escape:'html'}>/article.php?op=show&article=<{$article.slug|default:''|escape:'url'}>" title="<{$smarty.const._MB_WGARTICLE_ARTICLE_GOTO|escape:'html'}>"><{$smarty.const._MB_WGARTICLE_ARTICLE_GOTO|escape:'html'}></a>
                     </td>
                 </tr>
                 <{/foreach}>
@@ -80,7 +80,7 @@
             <img class="img-fluid" src="<{$src}>" alt="<{$article.title|default:''|escape:'html'}>">
                 <{/if}>
                 <div class="card-footer bg-transparent border-0 text-center">
-                    <a class="btn btn-primary btn-sm" href="<{$wgarticle_url|default:''|escape:'html'}>/article.php?op=show&amp;article=<{$article.slug|default:''|escape:'url'}>"><{$smarty.const._MB_WGARTICLE_ARTICLE_GOTO|escape:'html'}></a>
+                    <a class="btn btn-primary btn-sm" href="<{$wgarticle_url|default:''|escape:'html'}>/article.php?op=show&article=<{$article.slug|default:''|escape:'url'}>"><{$smarty.const._MB_WGARTICLE_ARTICLE_GOTO|escape:'html'}></a>
                 </div>
             </div>
         </div>

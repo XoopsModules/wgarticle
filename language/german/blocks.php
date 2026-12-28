@@ -37,12 +37,10 @@ require_once __DIR__ . '/main.php';
 \define('_MB_WGARTICLE_CAT_NAME', 'Name');
 \define('_MB_WGARTICLE_CAT_SLUG', 'URL-Kurzname');
 \define('_MB_WGARTICLE_CATEGORY_GOTO', 'Zur Kategorie wechseln');
+\define('_MB_WGARTICLE_CATEGORY_NOTUSED', 'Kategorien sind derzeit in den Moduleinstellungen nicht aktiviert! Der Block wird daher nicht angezeigt!');
 // Artikel
 \define('_MB_WGARTICLE_ARTICLE_TO_DISPLAY', 'Anzuzeigender Artikel');
 \define('_MB_WGARTICLE_ALL_ARTICLE', 'Alle Artikel');
-\define('_MB_WGARTICLE_ART_TITLE', 'Überschrift');
-\define('_MB_WGARTICLE_ART_SLUG', 'URL-Kurzname');
-\define('_MB_WGARTICLE_ART_BODY', 'Inhalt');
 \define('_MB_WGARTICLE_ARTICLE_GOTO', 'Zum Artikel wechseln');
 // ---------------- Ende ----------------
 \define('_MB_WGARTICLE_BSORTBY', 'Sortierung der Artikel');

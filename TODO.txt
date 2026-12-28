@@ -1,0 +1,6 @@
+make nice tpl for
+- article_spotlight
+- category
+- category_spotlight
+
+

@@ -16,7 +16,7 @@
             <td class='center'><{$article.title|default:false}></td>
             <td class='center'><{$article.slug|default:false}></td>
             <td class='center'><{$article.body_short|default:false}></td>
-            <td class='center'><a href='<{$wgarticle_url|default:false}>/article.php?op=show&amp;article=<{$article.slug|default:false}>' title='<{$smarty.const._MB_WGARTICLE_ARTICLE_GOTO}>'><{$smarty.const._MB_WGARTICLE_ARTICLE_GOTO}></a></td>
+            <td class='center'><a href='<{$wgarticle_url|default:false}>/article.php?op=show&article=<{$article.slug|default:false}>' title='<{$smarty.const._MB_WGARTICLE_ARTICLE_GOTO}>'><{$smarty.const._MB_WGARTICLE_ARTICLE_GOTO}></a></td>
         </tr>
         <{/foreach}>
     </tbody>

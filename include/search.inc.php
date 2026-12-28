@@ -39,11 +39,14 @@ use XoopsModules\Wgarticle;
 function wgarticle_search($queryarray, $andor, $limit, $offset, $userid): array
 {
     $ret = [];
-    $helper = \XoopsModules\Wgarticle\Helper::getInstance();
+    $helper            = \XoopsModules\Wgarticle\Helper::getInstance();
+    $categoryHandler   = $helper->getHandler('Category');
+    $permissionHandler = $helper->getHandler('Permission');
+
     // search in table category
     // search keywords
     $elementCount = 0;
-    $categoryHandler = $helper->getHandler('Category');
+
     if (\is_array($queryarray)) {
         $elementCount = \count($queryarray);
     }
@@ -78,12 +81,14 @@ function wgarticle_search($queryarray, $andor, $limit, $offset, $userid): array
     $crSearch->setOrder('DESC');
     $categoryAll = $categoryHandler->getAll($crSearch);
     foreach (\array_keys($categoryAll) as $i) {
-        $ret[] = [
-            'image'  => 'assets/icons/16/category.png',
-            'link'   => 'category.php?op=show&amp;id=' . $categoryAll[$i]->getVar('id'),
-            'title'  => $categoryAll[$i]->getVar('name'),
-            'time'   => $categoryAll[$i]->getVar('date_modified')
-        ];
+        if ($permissionHandler->getPermCategoryView($i)) {
+            $ret[] = [
+                'image' => 'assets/icons/16/category.png',
+                'link' => 'category.php?op=show&id=' . $categoryAll[$i]->getVar('id'),
+                'title' => $categoryAll[$i]->getVar('name'),
+                'time' => $categoryAll[$i]->getVar('date_modified')
+            ];
+        }
     }
     unset($crKeywords);
     unset($crKeyword);
@@ -129,12 +134,14 @@ function wgarticle_search($queryarray, $andor, $limit, $offset, $userid): array
     $crSearch->setOrder('DESC');
     $articleAll = $articleHandler->getAll($crSearch);
     foreach (\array_keys($articleAll) as $i) {
-        $ret[] = [
-            'image'  => 'assets/icons/16/article.png',
-            'link'   => 'article.php?op=show&amp;id=' . $articleAll[$i]->getVar('id'),
-            'title'  => $articleAll[$i]->getVar('title'),
-            'time'   => $articleAll[$i]->getVar('date_modified')
-        ];
+        if ($permissionHandler->getPermArticleView($articleAll[$i]->getVar('catid'))) {
+            $ret[] = [
+                'image'  => 'assets/icons/16/article.png',
+                'link'   => 'article.php?op=show&id=' . $articleAll[$i]->getVar('id'),
+                'title'  => $articleAll[$i]->getVar('title'),
+                'time'   => $articleAll[$i]->getVar('date_modified')
+            ];
+        }
     }
     unset($crKeywords);
     unset($crUser);

@@ -24,10 +24,9 @@ declare(strict_types=1);
 use Xmf\Request;
 use XoopsModules\Wgarticle\ {
     Constants,
-    Common,
     SeoHelper
 };
-
+use Xoops\ModuleTools\Common;
 
 require_once __DIR__ . '/header.php';
 // Get all request values
@@ -178,7 +177,7 @@ switch ($op) {
         $categoryObj->setVar('sort', Request::getInt('sort'));
         $catWeight = Request::getInt('weight');
         if (0 === $catWeight) {
-            $artWeight = $categoryHandler->getMaxCategoryWeight() + 1;
+            $catWeight = $categoryHandler->getMaxCategoryWeight() + 1;
         }
         $categoryObj->setVar('weight', $catWeight);
         $categoryDate_modifiedObj = \DateTime::createFromFormat(\_SHORTDATESTRING, Request::getString('date_modified'));
@@ -225,7 +224,7 @@ switch ($op) {
             }
             // final redirect
             if ('' !== $uploaderErrors) {
-                \redirect_header('category.php?op=edit&cat_id=' . $savedCatId, 5, $uploaderErrors);
+                \redirect_header('category.php?op=edit&id=' . $savedCatId, 5, $uploaderErrors);
             } else {
                 \redirect_header('category.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGARTICLE_FORM_OK);
             }

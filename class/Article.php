@@ -207,7 +207,7 @@ class Article extends \XoopsObject
         $form->addElement(new \XoopsFormHidden('date_created', $artDateCreated));
 
         // Form Text Date artDate_modified
-        $artDateModified = $this->isNew() ? \time() : $this->getVar('date_created');
+        $artDateModified = $this->isNew() ? \time() : $this->getVar('date_modified');
         $artDateModifiedFormatted = '';
         if (!$this->isNew()) {
             $artDateModifiedFormatted = \formatTimestamp($artDateModified, 'm');

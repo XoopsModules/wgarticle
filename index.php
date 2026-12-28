@@ -34,10 +34,13 @@ $GLOBALS['xoopsTpl']->assign('start', $start);
 $GLOBALS['xoopsTpl']->assign('limit', $limit);
 
 // get preferences
-$artUsePublish = (bool)$helper->getConfig('use_publish');
-$useCategories = (bool)$helper->getConfig('use_categories');
+$artUsePublish  = (bool)$helper->getConfig('use_publish');
+$useCategories  = (bool)$helper->getConfig('use_categories');
+$artSortDefault = (int)$helper->getConfig('article_sort');
+
 $GLOBALS['xoopsTpl']->assign('use_categories', $useCategories);
 $GLOBALS['xoopsTpl']->assign('show_cat_index', (bool)$helper->getConfig('show_cat_index'));
+$GLOBALS['xoopsTpl']->assign('index_title', (string)$helper->getConfig('index_title'));
 
 // Define Stylesheet
 $GLOBALS['xoTheme']->addStylesheet($style, null);
@@ -49,7 +52,6 @@ if ((bool)$helper->getConfig('show_module_name')) {
     $xoBreadcrumbs[] = ['title' => \_MD_WGARTICLE_INDEX];
 }
 
-
 $categoryCount = 0;
 if ($useCategories) {
     $categoryCount = $categoryHandler->getCountCategory();
@@ -59,13 +61,16 @@ if ($useCategories) {
         $categoryAll = $categoryHandler->getAllCategory($start, $limit);
         // Get All Category
         $category_list = [];
+        $categoryCount = 0;
         foreach (\array_keys($categoryAll) as $i) {
             if ($permissionHandler->getPermCategoryView($i)) {
-                $category_list[] = $categoryAll[$i]->getValuesCategory();
-                $keywords[] = $categoryAll[$i]->getVar('name');
+                $categoryCount++;
+                if ($categoryCount >= $start && $categoryCount < $limit) {
+                    $category_list[] = $categoryAll[$i]->getValuesCategory();
+                    $keywords[] = $categoryAll[$i]->getVar('name');
+                }
             }
         }
-        $categoryCount = \count($category_list);
         $GLOBALS['xoopsTpl']->assign('category_list', $category_list);
         unset($category);
         // Display Navigation
@@ -98,20 +103,22 @@ if ($articleCount > 0) {
     $categoryList = $useCategories ? $categoryHandler->getCategoryList() : [];
     $start = Request::getInt('start');
     $limit = Request::getInt('limit', $helper->getConfig('userpager'));
-    $crArticle->setStart($start);
-    $crArticle->setLimit($limit);
-    $crArticle->setSort('id');
-    $crArticle->setOrder('desc');
+    $artSort = $articleHandler->getArticleSortByValue($artSortDefault);
+    $crArticle->setSort($artSort['sort']);
+    $crArticle->setOrder($artSort['order']);
     $articleAll = $articleHandler->getAll($crArticle);
     // Get All Article
     $article_list = [];
+    $articleCount = 0;
     foreach (\array_keys($articleAll) as $i) {
         if ($permissionHandler->getPermArticleView($i)) {
-            $article_list[] = $articleAll[$i]->getValuesArticle($categoryList);
-            $keywords[] = $articleAll[$i]->getVar('title');
+            $articleCount++;
+            if ($articleCount >= $start && $articleCount < $limit) {
+                $article_list[] = $articleAll[$i]->getValuesArticle($categoryList);
+                $keywords[] = $articleAll[$i]->getVar('title');
+            }
         }
     }
-    $articleCount = \count($article_list);
     $GLOBALS['xoopsTpl']->assign('article_list', $article_list);
     unset($article);
     // Display Navigation

@@ -89,7 +89,12 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
      */
     public function getPermGlobalApprove(): bool
     {
-        global $xoopsUser, $xoopsModule;
+        global $xoopsUser;
+
+        $moduleDirName = \basename(\dirname(__DIR__));
+        /** @var XoopsModuleHandler $module_handler */
+        $module_handler = xoops_getHandler('module');
+        $xoopsModule    = $module_handler->getByDirname($moduleDirName);
         if (isset($xoopsUser) && \is_object($xoopsUser)) {
             if ($xoopsUser->isAdmin($xoopsModule->mid())) {
                 return true;
@@ -106,11 +111,16 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
      */
     public function getPermGlobalSubmit(): bool
     {
-        global $xoopsUser, $xoopsModule;
+        global $xoopsUser;
 
         if ($this->getPermGlobalApprove()) {
             return true;
         }
+
+        $moduleDirName = \basename(\dirname(__DIR__));
+        /** @var XoopsModuleHandler $module_handler */
+        $module_handler = xoops_getHandler('module');
+        $xoopsModule    = $module_handler->getByDirname($moduleDirName);
 
         if (isset($xoopsUser) && \is_object($xoopsUser)) {
             if ($xoopsUser->isAdmin($xoopsModule->mid())) {
@@ -128,12 +138,17 @@ class PermissionHandler extends \XoopsPersistableObjectHandler
      */
     public function getPermGlobalView(): bool
     {
-        global $xoopsUser, $xoopsModule;
+        global $xoopsUser;
 
         if ($this->getPermGlobalSubmit()) {
             // includes also check for getPermGlobalApprove
             return true;
         }
+
+        $moduleDirName = \basename(\dirname(__DIR__));
+        /** @var XoopsModuleHandler $module_handler */
+        $module_handler = xoops_getHandler('module');
+        $xoopsModule    = $module_handler->getByDirname($moduleDirName);
 
         if (isset($xoopsUser) && \is_object($xoopsUser)) {
             if ($xoopsUser->isAdmin($xoopsModule->mid())) {

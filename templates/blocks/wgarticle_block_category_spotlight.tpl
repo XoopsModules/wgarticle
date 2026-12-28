@@ -14,7 +14,7 @@
             <td class='center'><{$category.id|default:false}></td>
             <td class='center'><{$category.name|default:false}></td>
             <td class='center'><{$category.slug|default:false}></td>
-            <td class='center'><a href='<{$wgarticle_url|default:false}>/category.php?op=show&amp;category=<{$category.slug|default:false}>' title='<{$smarty.const._MB_WGARTICLE_CATEGORY_GOTO}>'><{$smarty.const._MB_WGARTICLE_CATEGORY_GOTO}></a></td>
+            <td class='center'><a href='<{$wgarticle_url|default:false}>/category.php?op=show&category=<{$category.slug|default:false}>' title='<{$smarty.const._MB_WGARTICLE_CATEGORY_GOTO}>'><{$smarty.const._MB_WGARTICLE_CATEGORY_GOTO}></a></td>
         </tr>
         <{/foreach}>
     </tbody>

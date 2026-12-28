@@ -33,16 +33,26 @@ require_once \XOOPS_ROOT_PATH . '/modules/wgarticle/include/common.php';
  */
 function b_wgarticle_category_show($options): array
 {
-    $helper      = Helper::getInstance();
     $block       = [];
+
+    $helper        = Helper::getInstance();
+    $useCategories = (bool)$helper->getConfig('use_categories');
+    if (!$useCategories) {
+        return $block;
+    }
+
+    $categoryHandler   = $helper->getHandler('Category');
+    $permissionHandler = $helper->getHandler('Permission');
+    $sysUtility        = new \Xoops\ModuleTools\Common\SysUtility();
+
     $typeBlock   = $options[0];
     $limit       = $options[1];
-    $lenghtTitle = $options[2];
+    $lengthTitle = $options[2];
     \array_shift($options);
     \array_shift($options);
     \array_shift($options);
 
-    $categoryHandler = $helper->getHandler('Category');
+
 
     $crCategory = new \CriteriaCompo();
     switch ($typeBlock) {
@@ -60,44 +70,27 @@ function b_wgarticle_category_show($options): array
             $crCategory->setSort('date_modified');
             $crCategory->setOrder('DESC');
             break;
-        case 'hits':
-            // For the block: category hits
-            // Table category must have cat_hits or you have to change into corresponding field name
-            $crCategory->setSort('cat_hits');
-            $crCategory->setOrder('DESC');
-            break;
-        case 'top':
-            // For the block: category top
-            // Table category must have cat_top or you have to change into corresponding field name
-            $crCategory->setSort('cat_top');
-            $crCategory->setOrder('DESC');
-            break;
         case 'random':
             // For the block: category random
             $crCategory->setSort('RAND()');
             break;
     }
 
-    $crCategory->setLimit($limit);
+    $countView = 0;
     $categoryAll = $categoryHandler->getAll($crCategory);
     unset($crCategory);
     if (\count($categoryAll) > 0) {
         foreach (\array_keys($categoryAll) as $i) {
-            $category = $categoryAll[$i]->getValuesCategory();
-            /**
-             * If you want to use the parameter for limits you have to adapt the line where it should be applied
-             * e.g. change
-             *     $block[$i]['title'] = $categoryAll[$i]->getVar('art_title');
-             * into
-             *     $myTitle = $categoryAll[$i]->getVar('art_title');
-             *     if ($limit > 0) {
-             *         $myTitle = \substr($myTitle, 0, (int)$limit);
-             *     }
-             *     $block[$i]['title'] =  $myTitle;
-             */
-            $block[$i]['id']    = $category['id'];
-            $block[$i]['name']  = $category['name'];
-            $block[$i]['slug']  = $category['slug'];
+            if ($permissionHandler->getPermCategoryView($i)) {
+                $category = $categoryAll[$i]->getValuesCategory();
+                $countView++;
+                $block[$i]['id']    = $category['id'];
+                $block[$i]['name']  = $lengthTitle > 0 ? $sysUtility::truncateHtml($category['name'], $lengthTitle) : $category['name'];
+                $block[$i]['slug']  = $category['slug'];
+                if ($countView >= $limit) {
+                    break;
+                }
+            }
         }
     }
 
@@ -114,21 +107,21 @@ function b_wgarticle_category_show($options): array
  */
 function b_wgarticle_category_edit($options): string
 {
+    $helper        = Helper::getInstance();
+    $useCategories = (bool)$helper->getConfig('use_categories');
+
     $GLOBALS['xoopsTpl']->assign('wgarticle_upload_url', \WGARTICLE_UPLOAD_URL);
-    $form = \_MB_WGARTICLE_DISPLAY . ' : ';
-    $form .= "<input type='hidden' name='options[0]' value='".$options[0]."' >";
+    $form = "<input type='hidden' name='options[0]' value='".$options[0]."' >";
+    if (!$useCategories) {
+        $form .= "<div style='font-size:150%;font-weight:700' class='warning'>" . \_MB_WGARTICLE_CATEGORY_NOTUSED . "</div><br>";
+    }
+    $form .= \_MB_WGARTICLE_DISPLAY . ' : ';
     $form .= "<input type='text' name='options[1]' size='5' maxlength='255' value='" . $options[1] . "' >&nbsp;<br>";
-    $form .= \_MB_WGARTICLE_TITLE_LENGTH . " : <input type='text' name='options[2]' size='5' maxlength='255' value='" . $options[2] . "' ><br><br>";
+    $form .= \_MB_WGARTICLE_LENGTH_TITLE . "* : <input type='text' name='options[2]' size='5' maxlength='255' value='" . $options[2] . "' ><br><br>";
     \array_shift($options);
     \array_shift($options);
     \array_shift($options);
 
-
-    /**
-     * If you want to filter your results by e.g. a category used in yourcategory
-     * then you can activate the following code, but you have to change it according your category
-     */
-    /*
     $helper = Helper::getInstance();
     $categoryHandler = $helper->getHandler('Category');
     $crCategory = new \CriteriaCompo();
@@ -145,7 +138,8 @@ function b_wgarticle_category_edit($options): string
     }
     $form .= '</select>';
 
-    */
+    $form .= "<br><small>*) " . \_MB_WGARTICLE_LENGTH_INFO . "</small><br><br>";
+
     return $form;
 
 }

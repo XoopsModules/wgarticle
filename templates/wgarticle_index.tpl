@@ -1,26 +1,17 @@
 <{include file='db:wgarticle_header.tpl' }>
 
 <!-- Start index list -->
-<{if $use_categories|default:false}>
-    <table>
-        <thead>
-            <tr class='center'>
-                <th><{$smarty.const._MD_WGARTICLE_TITLE}>  -  <{$smarty.const._MD_WGARTICLE_DESC}></th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr class='center'>
-                <td class='bold pad5'>
-                    <ul class='menu text-center'>
-                        <li><a href='<{$wgarticle_url}>'><{$smarty.const._MD_WGARTICLE_INDEX}></a></li>
-                        <li><a href='<{$wgarticle_url}>/category.php'><{$smarty.const._MD_WGARTICLE_CATEGORY}></a></li>
-                        <li><a href='<{$wgarticle_url}>/article.php'><{$smarty.const._MD_WGARTICLE_ARTICLE}></a></li>
-                    </ul>
-                </td>
-            </tr>
-        </tbody>
-        <tfoot></tfoot>
-    </table>
+<{if $use_categories|default:false || $index_title|default:''}>
+    <{if $index_title|default:''}>
+        <h3 class="wgarticle-index-title"><{$index_title|default:''|escape:'html'}></h3>
+    <{/if}>
+    <{if $use_categories|default:false}>
+        <ul class='menu text-center'>
+            <li><a href='<{$wgarticle_url}>'><{$smarty.const._MD_WGARTICLE_INDEX}></a></li>
+            <li><a href='<{$wgarticle_url}>/category.php'><{$smarty.const._MD_WGARTICLE_CATEGORY}></a></li>
+            <li><a href='<{$wgarticle_url}>/article.php'><{$smarty.const._MD_WGARTICLE_ARTICLE}></a></li>
+        </ul>
+    <{/if}>
 <{/if}>
 <!-- End index list -->
 

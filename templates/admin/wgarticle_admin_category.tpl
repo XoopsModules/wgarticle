@@ -41,9 +41,9 @@
                 <td class='center'><{$category.date_modified_text|default:''|escape:'html'}></td>
                 <td class='center'><{$category.submitter_text|default:''|escape:'html'}></td>
                 <td class="center width5 xo-buttons">
-                    <a href="category.php?op=edit&amp;category=<{$category.slug|default:false}>&amp;start=<{$start|default:0}>&amp;limit=<{$limit|default:0}>" title="<{$smarty.const._EDIT}>"><i class='fa fa-edit'></i></a>
-                    <a href="category.php?op=clone&amp;id_source=<{$category.id|default:false}>" title="<{$smarty.const._CLONE}>"><i class='fa fa-copy'></i></a>
-                    <a href="category.php?op=delete&amp;category=<{$category.slug|default:false}>" title="<{$smarty.const._DELETE}>"><i class='fa fa-trash'></i></a>
+                    <a href="category.php?op=edit&category=<{$category.slug|default:false}>&start=<{$start|default:0}>&limit=<{$limit|default:0}>" title="<{$smarty.const._EDIT}>"><i class='fa fa-edit'></i></a>
+                    <a href="category.php?op=clone&id_source=<{$category.id|default:false}>" title="<{$smarty.const._CLONE}>"><i class='fa fa-copy'></i></a>
+                    <a href="category.php?op=delete&category=<{$category.slug|default:false}>" title="<{$smarty.const._DELETE}>"><i class='fa fa-trash'></i></a>
                 </td>
             </tr>
             <{/foreach}>

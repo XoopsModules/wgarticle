@@ -35,51 +35,37 @@ function b_wgarticle_article_spotlight_show($options): array
 {
     $block       = [];
 
-    $limit           = $options[1];
-    $lenghtTitle     = $options[2];
-
     $helper          = Helper::getInstance();
     $articleHandler  = $helper->getHandler('Article');
     $useCategories   = (bool)$helper->getConfig('use_categories');
     $categoryHandler = $helper->getHandler('Category');
     $categoryList    = $useCategories ? $categoryHandler->getCategoryList() : [];
 
-    $crArticle = new \CriteriaCompo();
+    $sysUtility = new \Xoops\ModuleTools\Common\SysUtility();
+
+    $limit           = $options[1];
+    $lengthTitle     = $options[2];
+    $lengthBody      = $options[3];
+    \array_shift($options);
     \array_shift($options);
     \array_shift($options);
     \array_shift($options);
 
-    if (\count($options) > 0 && (int)$options[0] > 0) {
-        $crArticle->add(new \Criteria('id', '(' . \implode(',', $options) . ')', 'IN'));
-        $limit = 0;
+    $artId = (int)$options[0];
+    if (0 === $artId) {
+        return [];
     }
 
-    $crArticle->setSort('id');
-    $crArticle->setOrder('DESC');
-    $crArticle->setLimit($limit);
-    $articleAll = $articleHandler->getAll($crArticle);
-    unset($crArticle);
-    if (\count($articleAll) > 0) {
-        foreach (\array_keys($articleAll) as $i) {
-            $article = $articleAll[$i]->getValuesArticle($categoryList);
-            /**
-             * If you want to use the parameter for limits you have to adapt the line where it should be applied
-             * e.g. change
-             *     $block[$i]['title'] = $articleAll[$i]->getVar('art_title');
-             * into
-             *     $myTitle = $articleAll[$i]->getVar('art_title');
-             *     if ($limit > 0) {
-             *         $myTitle = \substr($myTitle, 0, (int)$limit);
-             *     }
-             *     $block[$i]['title'] =  $myTitle;
-             */
-            $block[$i]['id']          = $article['id'];
-            $block[$i]['title']     = $article['title'];
-            $block[$i]['slug']        = $article['slug'];
-            $block[$i]['body_text']   = $article['body_text'];
-            //$block[$i]['body_short']  = $utility::truncateHtml($block[$i]['body_text'], $lenghtTitle);
-        }
+    $articleObj = $articleHandler->get($artId);
+    if (!is_object($articleObj)) {
+        return [];
     }
+    $article = $articleObj->getValuesArticle($categoryList);
+    $block[$artId]['id']         = $article['id'];
+    $block[$artId]['title']      = $lengthTitle > 0 ? $sysUtility::truncateHtml($article['title'], $lengthTitle) : $article['title'];
+    $block[$artId]['slug']       = $article['slug'];
+    $block[$artId]['body_text']  = $article['body_text'];
+    $block[$artId]['body_short'] = $lengthBody > 0 ? $sysUtility::truncateHtml($block[$i]['body_text'], $lengthBody) : $article['body_text'];
 
     $GLOBALS['xoopsTpl']->assign('wgarticle_url', \WGARTICLE_URL);
 
@@ -100,7 +86,9 @@ function b_wgarticle_article_spotlight_edit($options): string
     $form = \_MB_WGARTICLE_DISPLAY_SPOTLIGHT . ' : ';
     $form .= "<input type='hidden' name='options[0]' value='".$options[0]."' >";
     $form .= "<input type='text' name='options[1]' size='5' maxlength='255' value='" . $options[1] . "' >&nbsp;<br>";
-    $form .= \_MB_WGARTICLE_TITLE_LENGTH . " : <input type='text' name='options[2]' size='5' maxlength='255' value='" . $options[2] . "' ><br><br>";
+    $form .= \_MB_WGARTICLE_LENGTH_TITLE . "* : <input type='text' name='options[2]' size='5' maxlength='255' value='" . $options[2] . "' ><br><br>";
+    $form .= \_MB_WGARTICLE_LENGTH_BODY . "* : <input type='text' name='options[3]' size='5' maxlength='255' value='" . $options[3] . "' ><br><br>";
+    \array_shift($options);
     \array_shift($options);
     \array_shift($options);
     \array_shift($options);
@@ -111,14 +99,16 @@ function b_wgarticle_article_spotlight_edit($options): string
     $crArticle->setOrder('ASC');
     $articleAll = $articleHandler->getAll($crArticle);
     unset($crArticle);
-    $form .= \_MB_WGARTICLE_ARTICLE_TO_DISPLAY . "<br><select name='options[]' multiple='multiple' size='5'>";
-    $form .= "<option value='0' " . (!\in_array(0, $options) && !\in_array('0', $options) ? '' : "selected='selected'") . '>' . \_MB_WGARTICLE_ALL_ARTICLE . '</option>';
+    $form .= \_MB_WGARTICLE_ARTICLE_TO_DISPLAY . "<br><select name='options[]' size='5'>";
+    $form .= "<option value='0' " . (!\in_array(0, $options) && !\in_array('0', $options) ? '' : "selected='selected'") . '> </option>';
     foreach (\array_keys($articleAll) as $i) {
         $art_id = $articleAll[$i]->getVar('id');
         $artTitle = \htmlspecialchars((string)$articleAll[$i]->getVar('title'), ENT_QUOTES | ENT_HTML5);
         $form .= "<option value='" . $art_id . "' " . (!\in_array($art_id, $options) ? '' : "selected='selected'") . '>' . $artTitle . '</option>';
     }
     $form .= '</select>';
+
+    $form .= "<br><small>*) " . \_MB_WGARTICLE_LENGTH_INFO . "</small><br><br>";
 
     return $form;
 

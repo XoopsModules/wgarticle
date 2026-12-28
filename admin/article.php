@@ -24,9 +24,9 @@ declare(strict_types=1);
 use Xmf\Request;
 use XoopsModules\Wgarticle\{
     Constants,
-    Common,
     SeoHelper
 };
+use Xoops\ModuleTools\Common;
 
 require_once __DIR__ . '/header.php';
 // Get all request values
@@ -285,9 +285,9 @@ switch ($op) {
         if ($articleHandler->insert($articleObj)) {
             $savedArtId = $artId > 0 ? $artId : $articleObj->getNewInsertedIdArticle();
             if ('' !== $uploaderErrors) {
-                \redirect_header('article.php?op=edit&art_id=' . $savedArtId, 5, $uploaderErrors);
+                \redirect_header('article.php?op=edit&id=' . $savedArtId . '&catid=' . $catId, 5, $uploaderErrors);
             } else {
-                \redirect_header('article.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGARTICLE_FORM_OK);
+                \redirect_header('article.php?op=list&catid=' . $catId . '&start=' . $start . '&limit=' . $limit, 2, \_MD_WGARTICLE_FORM_OK);
             }
         }
         // Get Form
@@ -345,7 +345,7 @@ switch ($op) {
         for ($i = 0, $iMax = \count($order); $i < $iMax; $i++) {
             $articleObj = $articleHandler->get($order[$i]);
             if (!\is_object($articleObj)) {
-                \redirect_header('article.php', 3, \_AM_WGARTICLE_INVALID_PARAM);
+                \redirect_header('article.php', 3, \_MD_WGARTICLE_INVALID_PARAM);
             }
             $articleObj->setVar('weight', $start + $i + 1);
             $articleHandler->insert($articleObj);

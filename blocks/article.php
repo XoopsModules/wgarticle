@@ -37,9 +37,16 @@ require_once \XOOPS_ROOT_PATH . '/modules/wgarticle/include/common.php';
  */
 function b_wgarticle_article_show($options): array
 {
+    $helper            = Helper::getInstance();
+    $artUsePublish     = (bool)$helper->getConfig('use_publish');
+    $useCategories     = (bool)$helper->getConfig('use_categories');
+    $articleHandler    = $helper->getHandler('Article');
+    $categoryHandler   = $helper->getHandler('Category');
+    $permissionHandler = $helper->getHandler('Permission');
+    $categoryList      = $useCategories ? $categoryHandler->getCategoryList() : [];
+
     $sysUtility = new \Xoops\ModuleTools\Common\SysUtility();
 
-    $helper      = Helper::getInstance();
     $block       = [];
     $typeBlock   = $options[0];
     $limit       = $options[1];
@@ -48,58 +55,80 @@ function b_wgarticle_article_show($options): array
     $blockstyle  = $options[4];
     $sortBy      = $options[5];
 
-    $articleHandler  = $helper->getHandler('Article');
-    $useCategories   = (bool)$helper->getConfig('use_categories');
-    $categoryHandler = $helper->getHandler('Category');
-    $categoryList    = $useCategories ? $categoryHandler->getCategoryList() : [];
-
     $crArticle = new \CriteriaCompo();
-    switch ($sortBy) {
-        case 'weight_asc':
-        case 'weight_desc':
-        default:
-            $crArticle->setSort('weight');
-            break;
-        case 'datecreated_asc':
-        case 'datecreated_desc':
-            $crArticle->setSort('date_modified');
-            break;
-        case 'datemodified_asc':
-        case 'datemodified_desc':
-            $crArticle->setSort('date_modified');
-            break;
-    }
-    switch ($sortBy) {
-        case 'weight_asc':
-        case 'datecreated_asc':
-        case 'datemodified_asc':
-            $crArticle->setOrder('ASC');
-            break;
-        case 'weight_desc':
-        default:
-            $crArticle->setOrder('DESC');
-            break;
+
+    if ('new' !== $typeBlock) {
+        // New since last week: 7 * 24 * 60 * 60 = 604800
+        $crArticle->add(new \Criteria('date_created', \time() - 604800, '>='));
+        $crArticle->add(new \Criteria('date_created', \time(), '<='));
+        $crArticle->setSort('date_created');
+        $crArticle->setOrder('DESC');
+    } elseif ('random' !== $typeBlock) {
+        // For the block: category random
+        $crArticle->setSort('RAND()');
+    } else {
+        // show only if publish from/to is activated and now is between publish from and to
+        if ($artUsePublish) {
+            $crArticle->add(new \Criteria('date_publish_from', time(), '<='));
+            $crArticle->add(new \Criteria('date_publish_to', time(), '>='));
+        }
+        //show only if status = online
+        $crArticle->add(new \Criteria('status', Constants::STATUS_ONLINE));
+        switch ($sortBy) {
+            case 'weight_asc':
+            case 'weight_desc':
+            default:
+                $crArticle->setSort('weight');
+                break;
+            case 'datecreated_asc':
+            case 'datecreated_desc':
+                $crArticle->setSort('date_created');
+                break;
+            case 'datemodified_asc':
+            case 'datemodified_desc':
+                $crArticle->setSort('date_modified');
+                break;
+            case 'new':
+
+        }
+        switch ($sortBy) {
+            case 'weight_asc':
+            case 'datecreated_asc':
+            case 'datemodified_asc':
+                $crArticle->setOrder('ASC');
+                break;
+            case 'weight_desc':
+            default:
+                $crArticle->setOrder('DESC');
+                break;
+        }
     }
 
-    $crArticle->setLimit($limit);
+    $countView = 0;
     $articleAll = $articleHandler->getAll($crArticle);
     unset($crArticle);
     if (\count($articleAll) > 0) {
         foreach (\array_keys($articleAll) as $i) {
             $article = $articleAll[$i]->getValuesArticle($categoryList);
-            $block[$i]['id']         = $article['id'];
-            $block[$i]['title']      = $lengthTitle > 0 ? $sysUtility::truncateHtml($article['title'], $lengthTitle) : $article['title'];
-            $block[$i]['slug']       = $article['slug'];
-            $block[$i]['body_text']  = $article['body_text'];
-            $block[$i]['body_short'] = $lengthBody > 0 ? $sysUtility::truncateHtml($block[$i]['body_text'], $lengthBody) : $article['body_text'];
-            $block[$i]['image']      = $article['image'];
-            $imagePos = match((int)$article['image_pos']) {
-                Constants::IMAGE_POS_LEFT => 'left',
-                Constants::IMAGE_POS_RIGHT => 'right',
-                Constants::IMAGE_POS_BOTTOM => 'bottom',
-                default => 'top'
-            };
-            $block[$i]['image_pos']  = $imagePos;
+            if ($permissionHandler->getPermArticleView($article['catid'])) {
+                $countView++;
+                $block[$i]['id']         = $article['id'];
+                $block[$i]['title']      = $lengthTitle > 0 ? $sysUtility::truncateHtml($article['title'], $lengthTitle) : $article['title'];
+                $block[$i]['slug']       = $article['slug'];
+                $block[$i]['body_text']  = $article['body_text'];
+                $block[$i]['body_short'] = $lengthBody > 0 ? $sysUtility::truncateHtml($block[$i]['body_text'], $lengthBody) : $article['body_text'];
+                $block[$i]['image']      = $article['image'];
+                $imagePos = match((int)$article['image_pos']) {
+                    Constants::IMAGE_POS_LEFT => 'left',
+                    Constants::IMAGE_POS_RIGHT => 'right',
+                    Constants::IMAGE_POS_BOTTOM => 'bottom',
+                    default => 'top'
+                };
+                $block[$i]['image_pos']  = $imagePos;
+                if ($countView >= $limit) {
+                    break;
+                }
+            }
         }
     }
 
@@ -119,6 +148,9 @@ function b_wgarticle_article_show($options): array
 function b_wgarticle_article_edit($options): string
 {
     $GLOBALS['xoopsTpl']->assign('wgarticle_upload_url', \WGARTICLE_UPLOAD_URL);
+
+    $typeBlock   = (string)$options[0];
+
     $form = \_MB_WGARTICLE_DISPLAY . ' : ';
     $form .= "<input type='hidden' name='options[0]' value='".$options[0]."' >";
 
@@ -138,16 +170,19 @@ function b_wgarticle_article_edit($options): string
     $form .= "<option value='6cards' " . ( '6cards' === $blockStyle ? "selected='selected'" : '' ) . '>'  . \_MB_WGARTICLE_BSTYLE_6CARDS . '</option>';
     $form .= '</select><br /><br />';
 
-    $currSortBy = $options[5];
-    $form .= \_MB_WGARTICLE_BSORTBY.":&nbsp;&nbsp;<select name='options[5]' size='7'>";
-    $form .= "<option value='default' " . ( 'default' === $currSortBy ? "selected='selected'" : '' ) . '>'  . \_MB_WGARTICLE_BSORTBY_DEFAULT . '</option>';
-    $form .= "<option value='weight_asc' " . ( 'weight_asc' === $currSortBy ? "selected='selected'" : '' ) . '>'  . \_MB_WGARTICLE_BSORTBY_WEIGHT_ASC . '</option>';
-    $form .= "<option value='weight_desc' " . ( 'weight_desc' === $currSortBy ? "selected='selected'" : '' ) . '>'  . \_MB_WGARTICLE_BSORTBY_WEIGHT_DESC . '</option>';
-    $form .= "<option value='datecreated_asc' " . ( 'datecreated_asc' === $currSortBy ? "selected='selected'" : '' ) . '>'  . \_MB_WGARTICLE_BSORTBY_DATECREATED_ASC . '</option>';
-    $form .= "<option value='datecreated_desc' " . ( 'datecreated_desc' === $currSortBy ? "selected='selected'" : '' ) . '>'  . \_MB_WGARTICLE_BSORTBY_DATECREATED_DESC . '</option>';
-    $form .= "<option value='datemodified_asc' " . ( 'datemodified_asc' === $currSortBy ? "selected='selected'" : '' ) . '>'  . \_MB_WGARTICLE_BSORTBY_DATEMODIFIED_ASC . '</option>';
-    $form .= "<option value='datemodified_desc' " . ( 'datemodified_desc' === $currSortBy ? "selected='selected'" : '' ) . '>'  . \_MB_WGARTICLE_BSORTBY_DATEMODIFIED_DESC . '</option>';
-    $form .= '</select><br /><br />';
+    if ('new' !== $typeBlock && 'random' !== $typeBlock) {
+        $currSortBy = $options[5];
+        $form .= \_MB_WGARTICLE_BSORTBY.":&nbsp;&nbsp;<select name='options[5]' size='7'>";
+        $form .= "<option value='default' " . ( 'default' === $currSortBy ? "selected='selected'" : '' ) . '>'  . \_MB_WGARTICLE_BSORTBY_DEFAULT . '</option>';
+        $form .= "<option value='weight_asc' " . ( 'weight_asc' === $currSortBy ? "selected='selected'" : '' ) . '>'  . \_MB_WGARTICLE_BSORTBY_WEIGHT_ASC . '</option>';
+        $form .= "<option value='weight_desc' " . ( 'weight_desc' === $currSortBy ? "selected='selected'" : '' ) . '>'  . \_MB_WGARTICLE_BSORTBY_WEIGHT_DESC . '</option>';
+        $form .= "<option value='datecreated_asc' " . ( 'datecreated_asc' === $currSortBy ? "selected='selected'" : '' ) . '>'  . \_MB_WGARTICLE_BSORTBY_DATECREATED_ASC . '</option>';
+        $form .= "<option value='datecreated_desc' " . ( 'datecreated_desc' === $currSortBy ? "selected='selected'" : '' ) . '>'  . \_MB_WGARTICLE_BSORTBY_DATECREATED_DESC . '</option>';
+        $form .= "<option value='datemodified_asc' " . ( 'datemodified_asc' === $currSortBy ? "selected='selected'" : '' ) . '>'  . \_MB_WGARTICLE_BSORTBY_DATEMODIFIED_ASC . '</option>';
+        $form .= "<option value='datemodified_desc' " . ( 'datemodified_desc' === $currSortBy ? "selected='selected'" : '' ) . '>'  . \_MB_WGARTICLE_BSORTBY_DATEMODIFIED_DESC . '</option>';
+        $form .= '</select><br /><br />';
+    }
+
 
     $form .= "<br><small>*) " . \_MB_WGARTICLE_LENGTH_INFO . "</small><br><br>";
 

@@ -54,12 +54,12 @@
 </div>
 <div class='col-sm-12 right'>
     <{if $show_item|default:false}>
-        <a class='btn btn-success right' href='category.php?op=list&amp;start=<{$start|default:0}>&amp;limit=<{$limit|default:0}>' title='<{$smarty.const._MD_WGARTICLE_CATEGORY_LIST}>'><{$smarty.const._MD_WGARTICLE_CATEGORY_LIST}></a>
+        <a class='btn btn-success right' href='category.php?op=list&start=<{$start|default:0}>&limit=<{$limit|default:0}>' title='<{$smarty.const._MD_WGARTICLE_CATEGORY_LIST}>'><{$smarty.const._MD_WGARTICLE_CATEGORY_LIST}></a>
     <{/if}>
-    <a class='btn btn-success right' href='article.php?op=list&amp;category=<{$category.slug|default:false}>' title='<{$smarty.const._MD_WGARTICLE_ARTICLE_LIST}>'><{$smarty.const._MD_WGARTICLE_ARTICLE_LIST}></a>
+    <a class='btn btn-success right' href='article.php?op=list&category=<{$category.slug|default:false}>' title='<{$smarty.const._MD_WGARTICLE_ARTICLE_LIST}>'><{$smarty.const._MD_WGARTICLE_ARTICLE_LIST}></a>
     <{if $perm_submit|default:false}>
-        <a class='btn btn-primary right' href='category.php?op=edit&amp;category=<{$category.slug|default:false}>&amp;start=<{$start|default:0}>&amp;limit=<{$limit|default:0}>' title='<{$smarty.const._EDIT}>'><{$smarty.const._EDIT}></a>
-        <a class='btn btn-primary right' href='category.php?op=clone&amp;id_source=<{$category.id|default:false}>' title='<{$smarty.const._CLONE}>'><{$smarty.const._CLONE}></a>
-        <a class='btn btn-danger right' href='category.php?op=delete&amp;category=<{$category.slug|default:false}>' title='<{$smarty.const._DELETE}>'><{$smarty.const._DELETE}></a>
+        <a class='btn btn-primary right' href='category.php?op=edit&category=<{$category.slug|default:false}>&start=<{$start|default:0}>&limit=<{$limit|default:0}>' title='<{$smarty.const._EDIT}>'><{$smarty.const._EDIT}></a>
+        <a class='btn btn-primary right' href='category.php?op=clone&id_source=<{$category.id|default:false}>' title='<{$smarty.const._CLONE}>'><{$smarty.const._CLONE}></a>
+        <a class='btn btn-danger right' href='category.php?op=delete&category=<{$category.slug|default:false}>' title='<{$smarty.const._DELETE}>'><{$smarty.const._DELETE}></a>
     <{/if}>
 </div>

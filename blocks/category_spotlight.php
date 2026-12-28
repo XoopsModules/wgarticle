@@ -34,44 +34,41 @@ require_once \XOOPS_ROOT_PATH . '/modules/wgarticle/include/common.php';
 function b_wgarticle_category_spotlight_show($options): array
 {
     $block       = [];
-//    $typeBlock   = $options[0];
+
+    $helper        = Helper::getInstance();
+    $useCategories = (bool)$helper->getConfig('use_categories');
+    if (!$useCategories) {
+        return $block;
+    }
+
+    $categoryHandler   = $helper->getHandler('Category');
+    $permissionHandler = $helper->getHandler('Permission');
+    $sysUtility        = new \Xoops\ModuleTools\Common\SysUtility();
+
+    $typeBlock   = $options[0];
     $limit       = $options[1];
-    $lenghtTitle   = $options[2];
-    $helper      = Helper::getInstance();
-    $categoryHandler = $helper->getHandler('Category');
+    $lengthTitle   = $options[2];
+
     $crCategory = new \CriteriaCompo();
     \array_shift($options);
     \array_shift($options);
     \array_shift($options);
 
-    if (\count($options) > 0 && (int)$options[0] > 0) {
-        $crCategory->add(new \Criteria('id', '(' . \implode(',', $options) . ')', 'IN'));
-        $limit = 0;
+    $catId = (int)$options[0];
+    if (0 === $catId) {
+        return [];
     }
 
-    $crCategory->setSort('id');
-    $crCategory->setOrder('DESC');
-    $crCategory->setLimit($limit);
-    $categoryAll = $categoryHandler->getAll($crCategory);
-    unset($crCategory);
-    if (\count($categoryAll) > 0) {
-        foreach (\array_keys($categoryAll) as $i) {
-            $category = $categoryAll[$i]->getValuesCategory();
-            /**
-             * If you want to use the parameter for limits you have to adapt the line where it should be applied
-             * e.g. change
-             *     $block[$i]['title'] = $categoryAll[$i]->getVar('art_title');
-             * into
-             *     $myTitle = $categoryAll[$i]->getVar('art_title');
-             *     if ($limit > 0) {
-             *         $myTitle = \substr($myTitle, 0, (int)$limit);
-             *     }
-             *     $block[$i]['title'] =  $myTitle;
-             */
-            $block[$i]['id']    = $category['id'];
-            $block[$i]['name']  = $category['name'];
-            $block[$i]['slug']  = $category['slug'];
-        }
+    $categoryObj = $categoryHandler->get($catId);
+    if (!is_object($categoryObj)) {
+        return [];
+    }
+
+    if ($permissionHandler->getPermCategoryView($catId)) {
+        $category = $categoryObj->getValuesCategory();
+        $block[$catId]['id']    = $category['id'];
+        $block[$catId]['name']  = $lengthTitle > 0 ? $sysUtility::truncateHtml($category['name'], $lengthTitle) : $category['name'];
+        $block[$catId]['slug']  = $category['slug'];
     }
 
     $GLOBALS['xoopsTpl']->assign('wgarticle_url', \WGARTICLE_URL);
@@ -87,13 +84,20 @@ function b_wgarticle_category_spotlight_show($options): array
  */
 function b_wgarticle_category_spotlight_edit($options): string
 {
-    $helper = Helper::getInstance();
+    $helper          = Helper::getInstance();
+    $useCategories   = (bool)$helper->getConfig('use_categories');
     $categoryHandler = $helper->getHandler('Category');
+
     $GLOBALS['xoopsTpl']->assign('wgarticle_upload_url', \WGARTICLE_UPLOAD_URL);
-    $form = \_MB_WGARTICLE_DISPLAY_SPOTLIGHT . ' : ';
+
+    $form = "<input type='hidden' name='options[0]' value='".$options[0]."' >";
+    if (!$useCategories) {
+        $form .= "<div style='font-size:150%;font-weight:700' class='warning'>" . \_MB_WGARTICLE_CATEGORY_NOTUSED . "</div><br>";
+    }
     $form .= "<input type='hidden' name='options[0]' value='".$options[0]."' >";
+    $form .= \_MB_WGARTICLE_DISPLAY . ' : ';
     $form .= "<input type='text' name='options[1]' size='5' maxlength='255' value='" . $options[1] . "' >&nbsp;<br>";
-    $form .= \_MB_WGARTICLE_TITLE_LENGTH . " : <input type='text' name='options[2]' size='5' maxlength='255' value='" . $options[2] . "' ><br><br>";
+    $form .= \_MB_WGARTICLE_LENGTH_TITLE . " : <input type='text' name='options[2]' size='5' maxlength='255' value='" . $options[2] . "' ><br><br>";
     \array_shift($options);
     \array_shift($options);
     \array_shift($options);
@@ -104,7 +108,7 @@ function b_wgarticle_category_spotlight_edit($options): string
     $crCategory->setOrder('ASC');
     $categoryAll = $categoryHandler->getAll($crCategory);
     unset($crCategory);
-    $form .= \_MB_WGARTICLE_CATEGORY_TO_DISPLAY . "<br><select name='options[]' multiple='multiple' size='5'>";
+    $form .= \_MB_WGARTICLE_CATEGORY_TO_DISPLAY . "<br><select name='options[]' size='5'>";
     $form .= "<option value='0' " . (!\in_array(0, $options) && !\in_array('0', $options) ? '' : "selected='selected'") . '>' . \_MB_WGARTICLE_ALL_CATEGORY . '</option>';
     foreach (\array_keys($categoryAll) as $i) {
         $cat_id = $categoryAll[$i]->getVar('id');
@@ -112,6 +116,7 @@ function b_wgarticle_category_spotlight_edit($options): string
         $form .= "<option value='" . $cat_id . "' " . (!\in_array($cat_id, $options) ? '' : "selected='selected'") . '>' . $cat_name . '</option>';
     }
     $form .= '</select>';
+
 
     return $form;
 

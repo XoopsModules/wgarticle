@@ -50,7 +50,11 @@ $categoryList  = $useCategories ? $categoryHandler->getCategoryList() : [];
 // Breadcrumbs
 if ($catId > 0) {
     $xoBreadcrumbs[] = ['title' => \_MD_WGARTICLE_CATEGORIES, 'link' => 'category.php'];
-    $xoBreadcrumbs[] = ['title' => $categoryList[$catId]->getVar('name')];
+    if (in_array($catId, $categoryList)) {
+        $xoBreadcrumbs[] = ['title' => $categoryList[$catId]->getVar('name')];
+    } else {
+        $xoBreadcrumbs[] = ['title' => _MD_WGARTICLE_INVALID_CATID];
+    }
 }
 $xoBreadcrumbs[] = ['title' => \_MD_WGARTICLE_ARTICLE_LIST];
 
@@ -111,7 +115,7 @@ if ($articleCount > 0) {
     if ($articleCount > $limit) {
         require_once \XOOPS_ROOT_PATH . '/class/pagenav.php';
         $pagenav = new \XoopsPageNav($articleCount, $limit, $start, 'start', 'op=list&limit=' . $limit);
-        $GLOBALS['xoopsTpl']->assign('pagenav', $pagenav->renderNav());
+        $GLOBALS['xoopsTpl']->assign('pagenav_art', $pagenav->renderNav());
     }
     if ('show' == $op && '' != $artTitle) {
         $xoops_pagetitle = $artTitle;

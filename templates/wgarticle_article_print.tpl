@@ -15,7 +15,7 @@
         <tr class='<{cycle values='odd, even'}>'>
             <td class='center'><{$article.id|default:false}></td>
             <td class='center'><{$article.title|default:false}></td>
-            <td class='center'><{$article.body_short|default:false}></td>
+            <td class='center'><{$article.body_text|default:false}></td>
             <td class='center'><img src="<{$wgarticle_upload_url|default:false}>/images/article/<{$article.image|default:false}>" alt="article" style="max-width:100px" ></td>
         </tr>
         <{/foreach}>

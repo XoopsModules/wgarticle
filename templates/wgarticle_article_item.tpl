@@ -54,11 +54,11 @@
 </div>
 <div class='col-sm-12 right'>
     <{if $show_item|default:false}>
-        <a class='btn btn-success right' href='article.php?op=list&amp;start=<{$start|default:0}>&amp;limit=<{$limit|default:0}>' title='<{$smarty.const._MD_WGARTICLE_ARTICLE_LIST}>'><{$smarty.const._MD_WGARTICLE_ARTICLE_LIST}></a>
+        <a class='btn btn-success right' href='article.php?op=list&start=<{$start|default:0}>&limit=<{$limit|default:0}>' title='<{$smarty.const._MD_WGARTICLE_ARTICLE_LIST}>'><{$smarty.const._MD_WGARTICLE_ARTICLE_LIST}></a>
     <{/if}>
     <{if $article.perm_submit|default:false}>
-        <a class='btn btn-primary right' href='<{$wgarticle_url|default:''|escape:'html'}>/admin/article.php?op=edit&amp;article=<{$article.slug|default:false}>&amp;start=<{$start|default:0}>&amp;limit=<{$limit|default:0}>' title='<{$smarty.const._EDIT}>'><{$smarty.const._EDIT}></a>
-        <a class='btn btn-primary right' href='<{$wgarticle_url|default:''|escape:'html'}>/admin/article.php?op=clone&amp;id_source=<{$article.id|default:false}>' title='<{$smarty.const._CLONE}>'><{$smarty.const._CLONE}></a>
-        <a class='btn btn-danger right' href='<{$wgarticle_url|default:''|escape:'html'}>/admin/article.php?op=delete&amp;article=<{$article.slug|default:false}>' title='<{$smarty.const._DELETE}>'><{$smarty.const._DELETE}></a>
+        <a class='btn btn-primary right' href='<{$wgarticle_url|default:''|escape:'html'}>/admin/article.php?op=edit&article=<{$article.slug|default:false}>&start=<{$start|default:0}>&limit=<{$limit|default:0}>' title='<{$smarty.const._EDIT}>'><{$smarty.const._EDIT}></a>
+        <a class='btn btn-primary right' href='<{$wgarticle_url|default:''|escape:'html'}>/admin/article.php?op=clone&id_source=<{$article.id|default:false}>' title='<{$smarty.const._CLONE}>'><{$smarty.const._CLONE}></a>
+        <a class='btn btn-danger right' href='<{$wgarticle_url|default:''|escape:'html'}>/admin/article.php?op=delete&article=<{$article.slug|default:false}>' title='<{$smarty.const._DELETE}>'><{$smarty.const._DELETE}></a>
     <{/if}>
 </div>

@@ -85,9 +85,9 @@
                         <td class='center'><{$article.submitter_text|default:''|escape:'html'}></td>
                         <td class="center width5 xo-buttons">
                             <{if $article.perm_artsubmit|default:false}>
-                                <a href="article.php?op=edit&amp;article=<{$article.slug|default:false}>&amp;start=<{$start|default:0}>&amp;limit=<{$limit|default:0}>" title="<{$smarty.const._EDIT}>"><i class='fa fa-edit'></i></a>
-                                <a href="article.php?op=clone&amp;id_source=<{$article.id|default:false}>" title="<{$smarty.const._CLONE}>"><i class='fa fa-copy'></i></a>
-                                <a href="article.php?op=delete&amp;article=<{$article.slug|default:false}>" title="<{$smarty.const._DELETE}>"><i class='fa fa-trash'></i></a>
+                                <a href="article.php?op=edit&article=<{$article.slug|default:false}>&start=<{$start|default:0}>&limit=<{$limit|default:0}>" title="<{$smarty.const._EDIT}>"><i class='fa fa-edit'></i></a>
+                                <a href="article.php?op=clone&id_source=<{$article.id|default:false}>" title="<{$smarty.const._CLONE}>"><i class='fa fa-copy'></i></a>
+                                <a href="article.php?op=delete&article=<{$article.slug|default:false}>" title="<{$smarty.const._DELETE}>"><i class='fa fa-trash'></i></a>
                             <{/if}>
                         </td>
                     </tr>

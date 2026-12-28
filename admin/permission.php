@@ -118,7 +118,7 @@ switch ($op) {
         break;
     case 'category':
         $formTitle   = \_AM_WGARTICLE_PERMISSIONS_CATEGORIES;
-        $permName    = 'wgarticle_category';
+        $permName    = 'wgarticle_submit_category';
         $permDesc    = \_AM_WGARTICLE_PERMISSIONS_CATEGORIES_DESC;
         $globalPerms = [
             //Constants::PERM_CATEGORY_APPROVE => sprintf(\_AM_WGARTICLE_PERMISSIONS_APPROVE_DESC, \_MD_WGARTICLE_CATEGORIES),

@@ -115,17 +115,21 @@ $modversion['search'] = [
     'func' => 'wgarticle_search',
 ];
 // ------------------- Menu ------------------- //
+$useCategories = (bool)$helper->getConfig('use_categories');
+
 $currdirname  = isset($GLOBALS['xoopsModule']) && \is_object($GLOBALS['xoopsModule']) ? $GLOBALS['xoopsModule']->getVar('dirname') : 'system';
 if ($currdirname == $moduleDirName) {
     $modversion['sub'][] = [
         'name' => \_MI_WGARTICLE_SMNAME1,
         'url'  => 'index.php',
     ];
-    // Sub category
-    $modversion['sub'][] = [
-        'name' => _MI_WGARTICLE_SMNAME2,
-        'url'  => 'category.php',
-    ];
+    if ($useCategories) {
+        // Sub category
+        $modversion['sub'][] = [
+            'name' => _MI_WGARTICLE_SMNAME2,
+            'url' => 'category.php',
+        ];
+    }
     // Sub article
     $modversion['sub'][] = [
         'name' => _MI_WGARTICLE_SMNAME3,
@@ -180,16 +184,6 @@ $modversion['blocks'][] = [
     'template'    => 'wgarticle_block_article.tpl',
     'options'     => 'list|5|25|0|default|default',
 ];
-// Article last
-$modversion['blocks'][] = [
-    'file'        => 'article.php',
-    'name'        => _MI_WGARTICLE_ARTICLE_BLOCK_LAST,
-    'description' => _MI_WGARTICLE_ARTICLE_BLOCK_LAST_DESC,
-    'show_func'   => 'b_wgarticle_article_show',
-    'edit_func'   => 'b_wgarticle_article_edit',
-    'template'    => 'wgarticle_block_article.tpl',
-    'options'     => 'last|5|25|0',
-];
 // Article new
 $modversion['blocks'][] = [
     'file'        => 'article.php',
@@ -229,7 +223,7 @@ $modversion['blocks'][] = [
     'show_func'   => 'b_wgarticle_article_spotlight_show',
     'edit_func'   => 'b_wgarticle_article_spotlight_edit',
     'template'    => 'wgarticle_block_article_spotlight.tpl',
-    'options'     => 'spotlight|5|25|0',
+    'options'     => 'spotlight|5|25|0|0',
 ];
 // ------------------- Config ------------------- //
 // ------------------- Group header: General ------------------- //

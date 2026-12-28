@@ -122,6 +122,7 @@ declare(strict_types=1);
 \define('_MD_WGARTICLE_INVALID_DATE', 'Invalid date');
 \define('_MD_WGARTICLE_INVALID_PARAM', 'Invalid parameter');
 \define('_MD_WGARTICLE_INVALID_CATID', 'Invalid category');
+\define('_MD_WGARTICLE_NO_PERM', 'You do not have the permission to view this object');
 // Admin link
 \define('_MD_WGARTICLE_ADMIN', 'Admin');
 // ---------------- End ----------------

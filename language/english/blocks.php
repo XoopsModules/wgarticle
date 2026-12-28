@@ -37,12 +37,10 @@ require_once __DIR__ . '/main.php';
 \define('_MB_WGARTICLE_CAT_NAME', 'Name');
 \define('_MB_WGARTICLE_CAT_SLUG', 'Slug');
 \define('_MB_WGARTICLE_CATEGORY_GOTO', 'Goto Category');
+\define('_MB_WGARTICLE_CATEGORY_NOTUSED', 'Categories are currently not activated in module preferences! Block will be not displayed!');
 // Article
 \define('_MB_WGARTICLE_ARTICLE_TO_DISPLAY', 'Article to Display');
 \define('_MB_WGARTICLE_ALL_ARTICLE', 'All Article');
-\define('_MB_WGARTICLE_ART_TITLE', 'Heading');
-\define('_MB_WGARTICLE_ART_SLUG', 'Slug');
-\define('_MB_WGARTICLE_ART_BODY', 'Body');
 \define('_MB_WGARTICLE_ARTICLE_GOTO', 'Goto Article');
 // ---------------- End ----------------
 \define('_MB_WGARTICLE_BSORTBY', 'Sorting of articles');
