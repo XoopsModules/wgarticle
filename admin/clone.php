@@ -48,14 +48,14 @@ switch ($op) {
             \redirect_header('clone.php', 3, \implode(',', $GLOBALS['xoopsSecurity']->getErrors()));
         }
         $clone = Request::getString('clone', '', 'POST');
-        //check if name is valid
-        if (empty($clone) || \preg_match('/[^a-zA-Z0-9\_\-]/', $clone)) {
+        // Validate the submitted name first.
+        if (empty($clone) || \preg_match('/[^a-zA-Z0-9_\-]/', $clone)) {
             \redirect_header('clone.php', 3, \sprintf(\_AM_WGARTICLE_CLONE_INVALIDNAME, $clone));
         }
 
-        // Check wether the cloned module exists or not
-        $dirClone = $GLOBALS['xoops']->path('modules/' . $clone);
-        if ($clone && \is_dir($dirClone)) {
+        $cloneDirname = \mb_strtolower($clone);
+        $dirClone = $GLOBALS['xoops']->path('modules/' . $cloneDirname);
+        if (\is_dir($dirClone)) {
             \redirect_header('clone.php', 3, \sprintf(\_AM_WGARTICLE_CLONE_EXISTS, $clone));
         }
 
@@ -73,8 +73,11 @@ switch ($op) {
         //change module name in modinfo.php
         // file, read it
         $content = \file_get_contents($dirClone . '/language/english/modinfo.php');
-        $content = \str_replace('Wgarticle', \mb_strtolower($clone), $content);
-        file_put_contents($dirClone . '/language/english/modinfo.php', $content);
+        // replace module name in lang define
+        $content = \str_replace('wgArticle', \mb_strtolower($clone), $content);
+        if (\file_put_contents($dirClone . '/language/english/modinfo.php', $content) === false) {
+            throw new \RuntimeException(\sprintf('Could not write "%s"', $dirClone . '/language/english/modinfo.php'));
+        }
 
         $msg = '';
         if (\is_dir($GLOBALS['xoops']->path('modules/' . \mb_strtolower($clone)))) {
@@ -117,12 +120,25 @@ function cloneFileFolder($path): void
                 }
             }
             \closedir($handle);
+        } else {
+            throw new \RuntimeException(\sprintf('Could not open "%s"', $path));
         }
     } else {
         $noChangeExtensions = ['jpeg', 'jpg', 'gif', 'png', 'zip', 'ttf'];
         if (\in_array(\mb_strtolower(\pathinfo($path, \PATHINFO_EXTENSION)), $noChangeExtensions)) {
             // image
-            \copy($path, $newPath);
+            if (!\copy($path, $newPath)) {
+                throw new \RuntimeException(\sprintf('Could not copy "%s" to "%s"', $path, $newPath));
+            }
+
+            $content = \file_get_contents($path);
+            if ($content === false) {
+                throw new \RuntimeException(\sprintf('Could not read "%s"', $path));
+            }
+            $content = \str_replace($patKeys, $patValues, $content);
+            if (\file_put_contents($newPath, $content) === false) {
+                throw new \RuntimeException(\sprintf('Could not write "%s"', $newPath));
+            }
         } else {
             // file, read it
             $content = \file_get_contents($path);
