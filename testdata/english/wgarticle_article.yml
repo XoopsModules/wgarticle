@@ -1,0 +1,75 @@
+-
+    id: '1'
+    catid: '1'
+    title: 'Short trip to Paris'
+    slug: short-trip-to-paris
+    body: "<p>We arrived in Paris on a grey Thursday morning, but the city quickly proved that charm doesn't need sunshine. After dropping our bags at a small hotel in the Marais, we wandered the narrow streets and stopped for our first croissant of the trip. It was still warm and absurdly buttery.</p>\r\n<p>On day two we climbed Montmartre early, before the crowds. The view from Sacr&eacute;-C&oelig;ur stretched across the rooftops all the way to the Eiffel Tower. Afterwards we got happily lost among the painters of Place du Tertre and ended up in a tiny bistro, where the onion soup was worth the detour. The afternoon belonged to the Louvre. We skipped the crush around the Mona Lisa and spent our time in the quieter Egyptian wing instead. In the evening we strolled along the Seine as the lights came on. A boat tour at dusk is touristy, but it is also genuinely beautiful.</p>\r\n<p>On our last day we visited the Mus&eacute;e d'Orsay, had a picnic in the Luxembourg Gardens, and bought far too many macarons. Paris is expensive and sometimes brusque, but a little French goes a long way.</p>\r\n<p>Tip: Buy a multi-day Metro pass and book museum tickets online in advance.</p>\r\n<p>Verdict: 5 out of 5. We're already planning our return.</p>"
+    image: short-trip-to-paris6ade6b9ead84f6.54308482.jpg
+    image_pos: '0'
+    status: '2'
+    date_publish_from: '1792961400'
+    date_publish_to: '4102358400'
+    weight: '1'
+    date_created: '1792961400'
+    date_modified: '1792961400'
+    submitter: '1'
+-
+    id: '2'
+    catid: '1'
+    title: 'A Weekend in London'
+    slug: a-weekend-in-london
+    body: "<p>We landed in London on a drizzly Friday afternoon, which, to be fair, is exactly what we had expected. After checking in near King&rsquo;s Cross, we took the Tube to Covent Garden and enjoyed fish and chips in a cosy pub, complete with a pint of ale and a friendly bartender.</p>\r\n<p>Saturday started at the Tower of London, where the Crown Jewels and a very entertaining Yeoman Warder tour made the morning fly by. We then walked across Tower Bridge and followed the Thames to Borough Market for lunch. The street food there is fantastic, and we sampled far more than planned.</p>\r\n<p>In the afternoon we visited the British Museum, which is free and easily fills several hours. The Rosetta Stone was the highlight. As evening came, we caught a show in the West End, a perfect way to end the day.</p>\r\n<p>On Sunday we strolled through Hyde Park, peeked at Buckingham Palace, and finished with afternoon tea in a small caf&eacute; in Kensington.</p>\r\n<p><strong>Tip:</strong> Use a contactless card or phone for the Tube and buses, as fares are capped daily.</p>\r\n<p><strong>Verdict:</strong> 4.5 out of 5. Pricey, but packed with things to see.</p>\r\n<p></p>"
+    image: a-weekend-in-london6ade6baa742438.08376338.jpg
+    image_pos: '0'
+    status: '4'
+    date_publish_from: '1792962600'
+    date_publish_to: '4102358400'
+    weight: '2'
+    date_created: '1792962000'
+    date_modified: '1792962600'
+    submitter: '1'
+-
+    id: '3'
+    catid: '2'
+    title: 'Wolfgang Amadeus Mozart'
+    slug: wolfgang-amadeus-mozart
+    body: "<p>Wolfgang Amadeus Mozart was born on 27 January 1756 in Salzburg, then part of the Holy Roman Empire, now Austria. His father, Leopold, was a violinist and composer who recognised his son's extraordinary talent early on. By the age of five Mozart was composing, and as a child he toured the courts of Europe with his sister Nannerl, astonishing audiences with his skill on keyboard and violin.</p>\r\n<p>In 1781 he settled in Vienna, where he built his career as a freelance composer and performer. During this period he wrote some of his greatest works, including the operas <em>The Marriage of Figaro</em>, <em>Don Giovanni</em> and <em>The Magic Flute</em>, as well as numerous symphonies, piano concertos and chamber pieces. In 1782 he married Constanze Weber, and the couple had six children, of whom only two survived infancy.</p>\r\n<p>Despite his fame, Mozart often struggled financially. He died on 5 December 1791 in Vienna, aged just 35, while working on his Requiem, which was completed by his student Franz Xaver S&uuml;ssmayr. The exact cause of his death remains debated.</p>\r\n<p>In roughly three decades he produced over 600 works. His music is admired for its clarity, elegance and emotional depth, and he is regarded as one of the greatest composers in Western history.</p>\r\n<p><strong>Tip:</strong> Visit Mozart's birthplace in Salzburg's Getreidegasse or the Mozarthaus in Vienna.</p>\r\n<p></p>"
+    image: wolfgang-amadeus-mozart6ade6f9437dcb5.99494626.jpg
+    image_pos: '0'
+    status: '4'
+    date_publish_from: '1792962600'
+    date_publish_to: '4102358400'
+    weight: '3'
+    date_created: '1792962600'
+    date_modified: '1792962600'
+    submitter: '1'
+-
+    id: '4'
+    catid: '2'
+    title: 'Johann Strauss II'
+    slug: johann-strauss-ii
+    body: "<p>Johann Strauss II, known as the \"Waltz King\", was born on 25 October 1825 in Vienna. His father, Johann Strauss I, was also a famous composer and did not want his son to become a musician. Johann II studied secretly and made his debut as a conductor in 1844, soon rivalling his father's popularity.</p>\r\n<p>He led the family orchestra and toured widely across Europe and as far as the United States. His most famous works include the waltzes <em>The Blue Danube</em> and <em>Tales from the Vienna Woods</em>, as well as the <em>Radetzky March</em>, which was written by his father. Strauss II also turned to the stage and composed operettas, of which <em>Die Fledermaus</em> (1874) is the best known and is still performed every New Year's Eve in many opera houses.</p>\r\n<p>Strauss was married three times. He died on 3 June 1899 in Vienna and was buried in the city's Central Cemetery, in an honorary grave near Beethoven and Brahms.</p>\r\n<p>His music came to symbolise the elegance and lightness of imperial Vienna, and <em>The Blue Danube</em> is often regarded as Austria's unofficial national anthem.</p>\r\n<p><strong>Tip:</strong> Visit the Johann Strauss Apartment in Vienna or see the golden Strauss statue in the Stadtpark.</p>\r\n<p><em>Note: Johann Strauss I (1804-1849), his father, was also a celebrated composer. If you meant him, I can write that report instead.</em></p>\r\n<p></p>"
+    image: johann-strauss-ii6ade700d1c2779.24861439.jpg
+    image_pos: '0'
+    status: '4'
+    date_publish_from: '1792963200'
+    date_publish_to: '4102358400'
+    weight: '4'
+    date_created: '1792963200'
+    date_modified: '1792963200'
+    submitter: '1'
+-
+    id: '5'
+    catid: '2'
+    title: 'Ludwig van Beethoven'
+    slug: ludwig-van-beethoven
+    body: "<p>Ludwig van Beethoven was born in December 1770 in Bonn, Germany (the exact birth date is unknown, but he was baptised on 17 December). His father, a court musician, recognised his talent and pushed him hard, hoping to present him as a child prodigy like Mozart. In 1792 Beethoven moved to Vienna, where he studied with Joseph Haydn and quickly gained a reputation as a brilliant pianist and an innovative composer.</p>\r\n<p>Around the age of 28 he began to lose his hearing, a devastating blow for a musician. He struggled with despair but refused to give up, and by the time he was almost completely deaf he composed some of his greatest works. These include nine symphonies, among them the Third (\"Eroica\"), the Fifth and the Ninth with its famous \"Ode to Joy\", as well as five piano concertos, 32 piano sonatas, the opera <em>Fidelio</em> and the <em>Missa solemnis</em>.</p>\r\n<p>Beethoven never married and led a restless, often difficult life, frequently moving between apartments in and around Vienna. He died on 26 March 1827, aged 56, and tens of thousands of people attended his funeral.</p>\r\n<p>His music bridges the Classical and Romantic eras and broke new ground in scale, emotion and expression. The Ninth Symphony's finale is today the official anthem of the European Union.</p>\r\n<p><strong>Tip:</strong> Visit the Beethoven House in Bonn or the Beethoven Museum in Vienna's Heiligenstadt.</p>\r\n<p></p>"
+    image: ludwig-van-beethoven6ade70ce6b5ee6.75015899.jpg
+    image_pos: '0'
+    status: '1'
+    date_publish_from: '1792963800'
+    date_publish_to: '4102358400'
+    weight: '5'
+    date_created: '1792963800'
+    date_modified: '1792963800'
+    submitter: '1'

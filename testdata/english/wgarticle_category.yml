@@ -1,0 +1,22 @@
+-
+    id: '1'
+    name: Travelling
+    slug: travelling
+    descr: "The category 'Travelling' contains articles about travels"
+    image: travelling6ade697f250dc4.54001382.jpg
+    image_pos: '0'
+    sort: ''
+    weight: '1'
+    date_modified: '1792935606'
+    submitter: '1'
+-
+    id: '2'
+    name: 'Well-known composers of the Classical era'
+    slug: well-known-composers-of-the-classical-era
+    descr: ''
+    image: well-known-composers-of-the-classical-era6ae1007f780641.12114602.jpg
+    image_pos: '0'
+    sort: ''
+    weight: '2'
+    date_modified: '1792935619'
+    submitter: '1'

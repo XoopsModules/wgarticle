@@ -1,0 +1,51 @@
+@charset "UTF-8";
+/*
+ You may not change or alter any portion of this comment or credits
+ of supporting developers from this source code or any supporting source code
+ which is considered copyrighted (c) material of the original comment or credit authors.
+
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+*/
+
+/**
+ * wgArticle module for xoops
+ *
+ * @copyright    2026 XOOPS Project (https://xoops.org)
+ * @license      GPL 2.0 or later
+ * @package      wgarticle
+ * @author       Goffy - Wedega Webdesign Gabor - Email:webmaster@wedega.com - Website:https://xoops.wedega.com
+ */
+img {
+    max-width: 200px;
+}
+.confirmMsg {
+    margin-top:30px;
+}
+.wgarticle-i-warning {
+    font-size:200%;
+    background-color: #d9372e;
+    color:white;
+    padding:5px;
+    border-radius: 5px;
+}
+.wgarticle-i-success {
+    font-size:200%;
+    background-color: green;
+    color:white;
+    padding:5px;
+    border-radius: 5px;
+}
+.wgarticle-i-default {
+    font-size:200%;
+    background-color: gray;
+    color:white;
+    padding:5px;
+    border-radius: 5px;
+}
+.wgarticle-art-select-cat {
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid grey;
+}
