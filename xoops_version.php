@@ -135,13 +135,6 @@ if ($currdirname == $moduleDirName) {
         'name' => _MI_WGARTICLE_SMNAME3,
         'url'  => 'article.php',
     ];
-    // Sub Submit
-    if ($permissionHandler->getPermCategorySubmit()) {
-        $modversion['sub'][] = [
-            'name' => _MI_WGARTICLE_SMNAME4,
-            'url'  => 'article.php?op=new',
-        ];
-    }
 }
 // ------------------- Default Blocks ------------------- //
 // Category last

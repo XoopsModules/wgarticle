@@ -3,4 +3,4 @@ make nice tpl for
 - category
 - category_spotlight
 
-
+check permission handling for articles and categories
