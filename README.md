@@ -87,11 +87,11 @@ The optional publication period allows you to define when an article should be d
 ## Requirements
 
 | Component | Minimum Version |
-|---|---|
-| XOOPS | 2.7.3 |
-| PHP | 8.4 |
-| ModuleAdmin | 1.2 |
-| MySQL / MySQLi | 5.6 |
+|---|-----------------|
+| XOOPS | 2.7.3           |
+| PHP | 8.4             |
+| ModuleAdmin | 1.2             |
+| MySQL / MySQLi | 5.7.8           |
 
 Please ensure that your server meets these requirements before installing the module.
 
