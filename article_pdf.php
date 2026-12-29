@@ -25,7 +25,7 @@ use Xmf\Request;
 use XoopsModules\Wgarticle;
 
 require_once __DIR__ . '/header.php';
-require_once \XOOPS_ROOT_PATH . '/header.php';
+
 $tcpdf = \XOOPS_ROOT_PATH.'/Frameworks/tcpdf/';
 if (\file_exists($tcpdf . 'tcpdf.php')) {
     require_once $tcpdf . 'tcpdf.php';
