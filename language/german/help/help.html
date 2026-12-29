@@ -1,27 +1,502 @@
+<link rel="stylesheet" href="<{$xoops_url}>/modules/wgarticle/assets/css/admin/help.css">
+
 <div id="help-template" class="outer">
-    <h1 class="head">Help:
+
+    <h1 class="head">Hilfe:
         <a class="ui-corner-all tooltip" href="<{$xoops_url}>/modules/wgarticle/admin/index.php"
-           title="Back to the administration of wgArticle"> wgArticle <img src="<{xoAdminIcons 'home.png'}>"
-                                                                       alt="Back to the Administration of wgArticle">
-        </a></h1>
-    <!-- -----Help Content ---------- -->
-    <h4 class="odd">Description</h4>
-    <p class="even">
-        The wgArticle module can be used to modules in XOOPS<br><br>
-    </p>
-    <h4 class="odd">Install/uninstall</h4>
-    <p class="even">
-No special measures necessary, follow the standard installation process and extract the wgarticle folder into the ../modules directory. Install the module through Admin -> System Module -> Modules. <br><br>
-Detailed instructions on installing modules are available in the <a href="https://goo.gl/adT2i">XOOPS Operations Manual</a>
-    </p>
-    <h4 class="odd">Features</h4>
-    <p class="even">
-        The ModuleBuilder module continues to expand, to get to the conditions to create modules, more and more sophisticated.<br>
-        For this reason, I invite all developers to report and send in svn any changes or additions to this module, so that we can jointly contribute to the development <br><br>
-    </p>
-    <h4 class="odd">Tutorial</h4>
-    <p class="even">
-        You can find a more detailed to this Video Tutorial <a href="https://www.youtube.com/watch?v=dg7zGFCopxY" rel="external">here</a>
-    </p>
-    <!-- -----Help Content ---------- -->
+           title="Zur Administration von wgArticle"> wgArticle <i class="fa fa-home"></i></a></h1>
+
+    <div class="wrapper">
+
+        <header class="hero">
+            <h2>wgArticle</h2>
+            <p>Artikelverwaltung und Veröffentlichung für XOOPS</p>
+            <p>
+                Mit wgArticle verwalten Sie Artikel und optional Kategorien, steuern deren Sichtbarkeit
+                über Status und Veröffentlichungszeiträume und präsentieren Inhalte über Listen,
+                Detailseiten und XOOPS-Blöcke.
+            </p>
+            <span class="badge">XOOPS 2.7.4+</span>
+            <span class="badge">PHP 8.4+</span>
+            <span class="badge">Beta 1 · Version 1.0.0</span>
+        </header>
+
+        <section class="card">
+            <h3>Willkommen</h3>
+            <p>
+                Willkommen auf der Hilfeseite von <strong>wgArticle</strong>. Das Modul stellt eine
+                Artikelverwaltung für XOOPS bereit. Artikel bestehen aus einem Titel, einem URL-Slug,
+                dem Inhalt sowie optional einem Bild. Je nach Konfiguration können Artikel Kategorien
+                zugeordnet werden.
+            </p>
+            <p>
+                Die Anzeige im öffentlichen Bereich berücksichtigt den Veröffentlichungsstatus und –
+                sofern aktiviert – den festgelegten Veröffentlichungszeitraum. Gruppenberechtigungen
+                steuern, wer Inhalte sehen, einreichen oder freigeben darf.
+            </p>
+            <div class="info">
+                <strong>Hinweis:</strong> Kategorien können in den Moduleinstellungen deaktiviert werden.
+                In diesem Fall erfolgt die Verwaltung und Anzeige der Artikel ohne Kategoriezuordnung.
+            </div>
+            <div class="warning">
+                <strong>Versionshinweis:</strong> Das GitHub-Repository kennzeichnet den Modulstand als
+                Beta 1. Prüfen Sie neue Versionen vor dem Einsatz auf einer produktiven Website in einer
+                Testumgebung.
+            </div>
+        </section>
+
+        <section class="card">
+            <h3>Inhalt</h3>
+            <div class="toc">
+                <a href="#getting-started">Erste Schritte</a>
+                <a href="#dashboard">Dashboard</a>
+                <a href="#categories">Kategorien</a>
+                <a href="#articles">Artikel verwalten</a>
+                <a href="#publishing">Status &amp; Veröffentlichung</a>
+                <a href="#images">Bilder</a>
+                <a href="#frontend">Öffentlicher Bereich</a>
+                <a href="#blocks">Blöcke</a>
+                <a href="#permissions">Berechtigungen</a>
+                <a href="#settings">Moduleinstellungen</a>
+                <a href="#clone-sample">Klonen &amp; Beispieldaten</a>
+                <a href="#troubleshooting">Fehlerbehebung</a>
+                <a href="#installation">Installation &amp; Anforderungen</a>
+                <a href="#support">Support &amp; Entwicklung</a>
+            </div>
+        </section>
+
+        <section class="card" id="getting-started">
+            <h3>Erste Schritte</h3>
+            <p>
+                Nach der Installation öffnen Sie wgArticle im XOOPS-Administrationsbereich. Richten Sie
+                zuerst die grundlegenden Einstellungen und Berechtigungen ein. Danach können Sie Kategorien
+                (falls aktiviert) und Artikel anlegen.
+            </p>
+            <ol class="steps">
+                <li>Öffnen Sie <strong>Administration → Module</strong> und starten Sie wgArticle.</li>
+                <li>Prüfen Sie das Dashboard und die angezeigten Upload-Verzeichnisse.</li>
+                <li>Legen Sie bei aktivierter Kategorieverwaltung die benötigten Kategorien an.</li>
+                <li>Kontrollieren Sie die Gruppenberechtigungen für Anzeigen, Einreichen und Freigeben.</li>
+                <li>Erstellen Sie einen Artikel, ergänzen Sie Inhalt und optional ein Bild.</li>
+                <li>Setzen Sie den passenden Status und prüfen Sie die Darstellung im öffentlichen Bereich.</li>
+                <li>Richten Sie bei Bedarf die wgArticle-Blöcke in der XOOPS-Blockverwaltung ein.</li>
+            </ol>
+            <div class="success">
+                <strong>Empfohlener Ablauf:</strong> Beginnen Sie mit einem Testartikel und prüfen Sie
+                dessen Anzeige mit unterschiedlichen Benutzergruppen, bevor Sie umfangreiche Inhalte
+                veröffentlichen.
+            </div>
+        </section>
+
+        <section class="card" id="dashboard">
+            <h3>Dashboard</h3>
+            <p>
+                Das Dashboard ist der Einstieg in die Moduladministration. Es zeigt Statistiken über die
+                vorhandenen Inhalte und bietet – abhängig von den Einstellungen – zusätzliche Funktionen.
+            </p>
+            <h4>Statistiken</h4>
+            <ul>
+                <li><strong>Kategorien:</strong> Anzahl der gespeicherten Kategorien; wird nur bei aktivierter Kategorieverwaltung angezeigt.</li>
+                <li><strong>Artikel:</strong> Anzahl der in der Datenbank gespeicherten Artikel.</li>
+            </ul>
+            <h4>Upload-Verzeichnisse</h4>
+            <p>
+                Das Dashboard informiert über die vom Modul verwendeten Upload-Verzeichnisse und deren
+                Schreibrechte. Stellen Sie sicher, dass der Webserver die erforderlichen Dateien und
+                Verzeichnisse beschreiben kann.
+            </p>
+            <h4>Weitere Dashboard-Funktionen</h4>
+            <ul>
+                <li><strong>Clone:</strong> Öffnet die Funktion zum Erstellen einer Modulkopie, sofern der entsprechende Tab aktiviert ist.</li>
+                <li><strong>Feedback:</strong> Zeigt den Feedback-Bereich, sofern dieser aktiviert ist.</li>
+                <li><strong>Beispieldaten:</strong> Ermöglicht das Laden beziehungsweise Sichern von Beispieldaten, sofern die Schaltfläche aktiviert ist.</li>
+            </ul>
+        </section>
+
+        <section class="card" id="categories">
+            <h3>Kategorien</h3>
+            <p>
+                Kategorien dienen dazu, Artikel thematisch zu gruppieren. Die Kategorieverwaltung ist
+                optional und wird über die Moduleinstellung <code>Use categories</code> ein- oder ausgeschaltet.
+            </p>
+            <h4>Kategorie anlegen oder bearbeiten</h4>
+            <p>Ein Kategorieeintrag enthält folgende Angaben:</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>Feld</th><th>Beschreibung</th></tr></thead>
+                    <tbody>
+                    <tr><td><strong>Name</strong></td><td>Anzeigename der Kategorie.</td></tr>
+                    <tr><td><strong>Slug</strong></td><td>URL-freundlicher Bezeichner. Wird kein Slug angegeben, erzeugt das Modul einen eindeutigen Wert aus dem Namen.</td></tr>
+                    <tr><td><strong>Beschreibung</strong></td><td>Beschreibungstext der Kategorie; der konfigurierte XOOPS-Editor wird verwendet.</td></tr>
+                    <tr><td><strong>Bild</strong></td><td>Auswahl eines bereits hochgeladenen Bildes oder – bei vorhandener Upload-Berechtigung – Upload eines neuen Bildes.</td></tr>
+                    <tr><td><strong>Bildposition</strong></td><td>Position des Bildes oben, links, rechts oder unten.</td></tr>
+                    <tr><td><strong>Gewichtung</strong></td><td>Wert zur Steuerung der Reihenfolge, wenn nach Gewicht sortiert wird.</td></tr>
+                    <tr><td><strong>Änderungsdatum</strong></td><td>Datum der letzten Änderung.</td></tr>
+                    <tr><td><strong>Ersteller</strong></td><td>XOOPS-Benutzer, der als Einreicher der Kategorie geführt wird.</td></tr>
+                    <tr><td><strong>Berechtigungen</strong></td><td>Gruppen, die Artikel in dieser Kategorie freigeben, einreichen oder ansehen dürfen.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h4>Kategorie kopieren</h4>
+            <p>
+                Über die Kopierfunktion kann eine vorhandene Kategorie als Vorlage für eine neue Kategorie
+                verwendet werden. Die Kopie wird als neuer Datensatz geöffnet und kann vor dem Speichern
+                angepasst werden.
+            </p>
+            <div class="info">
+                Wenn Kategorien aktiviert sind, können Berechtigungen für Artikel zusätzlich je Kategorie
+                festgelegt werden. Prüfen Sie diese Einstellungen beim Anlegen oder Ändern einer Kategorie.
+            </div>
+        </section>
+
+        <section class="card" id="articles">
+            <h3>Artikel verwalten</h3>
+            <p>
+                Im Administrationsbereich <strong>Artikel</strong> sehen Sie die gespeicherten Artikel.
+                Die Liste kann seitenweise angezeigt und – bei aktivierter Kategorieverwaltung – nach
+                Kategorie gefiltert werden. Die Standardsortierung wird in den Moduleinstellungen festgelegt.
+            </p>
+            <h4>Artikel anlegen oder bearbeiten</h4>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>Feld</th><th>Beschreibung</th></tr></thead>
+                    <tbody>
+                    <tr><td><strong>Kategorie</strong></td><td>Zuordnung zu einer vorhandenen Kategorie; nur sichtbar, wenn Kategorien aktiviert sind.</td></tr>
+                    <tr><td><strong>Titel</strong></td><td>Titel des Artikels. Dieses Feld ist erforderlich.</td></tr>
+                    <tr><td><strong>Slug</strong></td><td>URL-freundlicher Bezeichner. Bei leerem Feld wird ein eindeutiger Slug aus dem Titel erstellt.</td></tr>
+                    <tr><td><strong>Inhalt</strong></td><td>Artikeltext, bearbeitet mit dem in den Moduleinstellungen ausgewählten Editor.</td></tr>
+                    <tr><td><strong>Bild</strong></td><td>Auswahl eines vorhandenen Artikelbildes oder Upload eines neuen Bildes.</td></tr>
+                    <tr><td><strong>Bildposition</strong></td><td>Position des Bildes oben, links, rechts oder unten.</td></tr>
+                    <tr><td><strong>Status</strong></td><td>Steuert, ob der Artikel offline, eingereicht oder online ist.</td></tr>
+                    <tr><td><strong>Veröffentlichung von/bis</strong></td><td>Optionaler Zeitraum, in dem der Artikel veröffentlicht werden kann; nur bei aktivierter Zeitsteuerung sichtbar.</td></tr>
+                    <tr><td><strong>Gewichtung</strong></td><td>Sortierwert, der bei einer Sortierung nach Gewicht berücksichtigt wird.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h4>Artikel kopieren</h4>
+            <p>
+                Ein vorhandener Artikel kann als Vorlage kopiert werden. Die Kopie wird als neuer Artikel
+                geöffnet. Prüfen Sie insbesondere Titel, Slug, Kategorie, Status und Veröffentlichungsdaten,
+                bevor Sie den neuen Datensatz speichern.
+            </p>
+            <div class="warning">
+                <strong>Wichtig:</strong> Ein Artikel erscheint im öffentlichen Bereich nur, wenn sein
+                Status auf <code>Online</code> steht und – falls die Zeitsteuerung aktiviert ist – der
+                aktuelle Zeitpunkt innerhalb des Veröffentlichungszeitraums liegt. Zusätzlich müssen
+                die Anzeigeberechtigungen erfüllt sein.
+            </div>
+        </section>
+
+        <section class="card" id="publishing">
+            <h3>Status &amp; Veröffentlichungszeitraum</h3>
+            <p>
+                Jeder Artikel besitzt einen Status. Die im Formular verfügbaren Statuswerte sind:
+            </p>
+            <ul>
+                <li><strong>Kein Status:</strong> Es ist kein regulärer Veröffentlichungsstatus ausgewählt.</li>
+                <li><strong>Offline:</strong> Der Artikel wird nicht öffentlich angezeigt.</li>
+                <li><strong>Eingereicht:</strong> Der Artikel ist als eingereicht gekennzeichnet.</li>
+                <li><strong>Online:</strong> Der Artikel kann im öffentlichen Bereich angezeigt werden, sofern weitere Bedingungen erfüllt sind.</li>
+            </ul>
+            <p>
+                Die Option <strong>Use Publish from/to</strong> aktiviert zusätzliche Felder für den
+                Beginn und das Ende der Veröffentlichung. Ist diese Option ausgeschaltet, werden die
+                Datumswerte nicht im Formular angeboten und der Status entscheidet über die Veröffentlichung.
+            </p>
+            <ol class="steps">
+                <li>Öffnen Sie den gewünschten Artikel in der Administration.</li>
+                <li>Wählen Sie den Status <strong>Online</strong>, wenn der Artikel veröffentlicht werden soll.</li>
+                <li>Bei aktivierter Zeitsteuerung legen Sie Beginn und Ende des Veröffentlichungszeitraums fest.</li>
+                <li>Speichern Sie den Artikel und prüfen Sie die Anzeige im öffentlichen Bereich.</li>
+            </ol>
+            <div class="info">
+                Die öffentliche Artikelliste filtert auf den Status <code>Online</code>. Bei aktivierter
+                Zeitsteuerung müssen zusätzlich Veröffentlichungsbeginn und -ende den aktuellen Zeitpunkt
+                einschließen.
+            </div>
+        </section>
+
+        <section class="card" id="images">
+            <h3>Bilder</h3>
+            <p>
+                Kategorien und Artikel können jeweils ein Bild erhalten. Das Formular ermöglicht die
+                Auswahl eines bereits im passenden Upload-Verzeichnis vorhandenen Bildes oder den Upload
+                einer neuen Datei (sofern die erforderlichen XOOPS-Upload-Rechte vorhanden sind).
+            </p>
+            <h4>Upload-Verzeichnisse</h4>
+            <ul>
+                <li><code>uploads/wgarticle/images/category</code> – Bilder für Kategorien.</li>
+                <li><code>uploads/wgarticle/images/article</code> – Bilder für Artikel.</li>
+            </ul>
+            <h4>Bildoptionen</h4>
+            <ul>
+                <li>Erlaubte MIME-Typen können in den Moduleinstellungen festgelegt werden.</li>
+                <li>Die maximale Dateigröße wird über <strong>Max size image</strong> begrenzt.</li>
+                <li>Maximale Bildbreite und -höhe können in Pixeln eingestellt werden.</li>
+                <li>Der Wert <code>0</code> für Breite oder Höhe bedeutet, dass die Bilddimension nicht verkleinert wird.</li>
+                <li>Die Bildposition kann oben, links, rechts oder unten festgelegt werden.</li>
+            </ul>
+            <div class="warning">
+                Laden Sie nur Bilddateien in den erlaubten Formaten hoch. Die tatsächlich mögliche
+                Dateigröße wird zusätzlich durch die PHP-Einstellungen <code>upload_max_filesize</code>
+                und <code>post_max_size</code> begrenzt.
+            </div>
+        </section>
+
+        <section class="card" id="frontend">
+            <h3>Öffentlicher Bereich</h3>
+            <p>
+                Der öffentliche Bereich stellt die Artikel in einer Listenansicht und als einzelne
+                Detailansicht dar. Die Modulnavigation kann Links zur Übersichtsseite, zur Kategorieansicht
+                und zur Artikelseite enthalten. Der Kategorie-Link wird nur angeboten, wenn Kategorien
+                aktiviert sind.
+            </p>
+            <h4>Anzeige und Navigation</h4>
+            <ul>
+                <li><strong>Übersichtsseite:</strong> Zeigt die verfügbaren Artikel und optional die Kategorienliste.</li>
+                <li><strong>Kategorieansicht:</strong> Zeigt Artikel einer ausgewählten Kategorie, sofern die Kategorieverwaltung aktiv ist.</li>
+                <li><strong>Artikeldetail:</strong> Zeigt einen einzelnen Artikel.</li>
+                <li><strong>Brotkrumennavigation:</strong> Kann über die Moduleinstellungen ein- oder ausgeschaltet werden.</li>
+                <li><strong>Seitennavigation:</strong> Die Anzahl der Artikel pro Seite wird über die Einstellung User pager festgelegt.</li>
+            </ul>
+            <h4>Suchfunktion</h4>
+            <p>
+                wgArticle registriert eine XOOPS-Suchfunktion. Die Suche wird über die XOOPS-Suche
+                aufgerufen und verwendet die im Modul hinterlegte Suchroutine.
+            </p>
+            <h4>Weitere Anzeigeoptionen</h4>
+            <ul>
+                <li>Der Modultitel auf der Übersichtsseite kann ein- oder ausgeblendet werden.</li>
+                <li>Der Titel der Übersichtsseite kann individuell festgelegt werden.</li>
+                <li>Der Copyright-Hinweis kann über die Moduleinstellungen gesteuert werden. Beachten Sie dazu den Hinweis in den Einstellungen.</li>
+                <li>Die Meta-Keywords können in den Moduleinstellungen ergänzt werden; Artikeltitel werden zusätzlich für die Meta-Keywords herangezogen.</li>
+            </ul>
+        </section>
+
+        <section class="card" id="blocks">
+            <h3>Blöcke</h3>
+            <p>
+                wgArticle stellt mehrere XOOPS-Blöcke bereit. Aktivieren und positionieren Sie diese über
+                die XOOPS-Blockverwaltung. Die konkreten Auswahl- und Anzeigeoptionen werden im jeweiligen
+                Blockformular angeboten.
+            </p>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>Blocktyp</th><th>Varianten</th><th>Beschreibung</th></tr></thead>
+                    <tbody>
+                    <tr><td><strong>Kategorie</strong></td><td>Letzte, neue, zufällige Kategorien</td><td>Zeigt Kategorien in der gewählten Auswahl.</td></tr>
+                    <tr><td><strong>Artikel</strong></td><td>Liste, neue, zufällige Artikel</td><td>Zeigt Artikel entsprechend der gewählten Blockvariante.</td></tr>
+                    <tr><td><strong>Kategorie-Spotlight</strong></td><td>Spotlight</td><td>Stellt den dafür vorgesehenen Kategorie-Spotlight-Block bereit.</td></tr>
+                    <tr><td><strong>Artikel-Spotlight</strong></td><td>Spotlight</td><td>Stellt den dafür vorgesehenen Artikel-Spotlight-Block bereit.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="info">
+                Die verfügbaren Kategorienblöcke sind insbesondere dann sinnvoll, wenn die Kategorieverwaltung
+                aktiviert ist. Prüfen Sie nach dem Aktivieren eines Blocks dessen Sichtbarkeit und
+                Gruppenrechte in der XOOPS-Blockverwaltung.
+            </div>
+        </section>
+
+        <section class="card" id="permissions">
+            <h3>Berechtigungen</h3>
+            <p>
+                wgArticle verwendet XOOPS-Gruppenberechtigungen. Die Berechtigungsverwaltung des Moduls
+                ist Systemadministratoren vorbehalten. Sie erreichen sie über den Administrationspunkt
+                <strong>Permissions</strong>.
+            </p>
+            <h4>Globale Berechtigungen</h4>
+            <ul>
+                <li><strong>Ansehen:</strong> Legt fest, welche Gruppen Artikel grundsätzlich ansehen dürfen.</li>
+                <li><strong>Einreichen:</strong> Legt fest, welche Gruppen Artikel einreichen dürfen.</li>
+                <li><strong>Freigeben:</strong> Legt fest, welche Gruppen die entsprechenden Freigaberechte besitzen.</li>
+            </ul>
+            <h4>Berechtigungen bei aktivierten Kategorien</h4>
+            <ul>
+                <li>Einreichen von Kategorien.</li>
+                <li>Ansehen von Kategorien.</li>
+                <li>Ansehen von Artikeln je Kategorie.</li>
+                <li>Einreichen von Artikeln je Kategorie.</li>
+                <li>Freigeben von Artikeln je Kategorie.</li>
+            </ul>
+            <h4>Berechtigungen ohne Kategorien</h4>
+            <p>
+                Wenn die Kategorieverwaltung deaktiviert ist, werden die globalen Artikelberechtigungen
+                für das Ansehen und Einreichen verwendet. Die Kategorie-spezifischen Einstellungen entfallen.
+            </p>
+            <div class="warning">
+                <strong>Sicherheitsempfehlung:</strong> Vergeben Sie Einreichungs- und Freigaberechte nur
+                an vertrauenswürdige Gruppen. Prüfen Sie die Anzeigerechte auch mit einem normalen
+                Benutzerkonto und mit anonymen Besuchern.
+            </div>
+        </section>
+
+        <section class="card" id="settings">
+            <h3>Moduleinstellungen</h3>
+            <p>
+                Die Konfiguration erfolgt über die XOOPS-Moduleinstellungen. Die Optionen sind in
+                mehrere Gruppen gegliedert.
+            </p>
+            <h4>Allgemeine Einstellungen</h4>
+            <ul>
+                <li><strong>Editor:</strong> Auswahl des XOOPS-Editors für Textfelder.</li>
+                <li><strong>Text max characters:</strong> Maximale Zeichenanzahl für Kurzfassungen von Textfeldern.</li>
+            </ul>
+            <h4>Upload-Einstellungen</h4>
+            <ul>
+                <li><strong>Max size image:</strong> Maximale Größe eines Bild-Uploads.</li>
+                <li><strong>Mime types image:</strong> Erlaubte MIME-Typen für Bilddateien.</li>
+                <li><strong>Max width image:</strong> Maximale Bildbreite in Pixeln; 0 lässt die Originalbreite bestehen.</li>
+                <li><strong>Max height image:</strong> Maximale Bildhöhe in Pixeln; 0 lässt die Originalhöhe bestehen.</li>
+            </ul>
+            <h4>Oberfläche und Anzeige</h4>
+            <ul>
+                <li><strong>User pager:</strong> Anzahl der Artikel pro Seite im öffentlichen Bereich (Standardwert: 10).</li>
+                <li><strong>Default sorting:</strong> Standardsortierung nach Änderungsdatum, Erstellungsdatum oder Gewicht, jeweils auf- oder absteigend.</li>
+                <li><strong>Index title:</strong> Titel der Übersichtsseite.</li>
+                <li><strong>Show category list on index:</strong> Kategorienliste auf der Übersichtsseite anzeigen.</li>
+                <li><strong>Show breadcrumbs:</strong> Brotkrumennavigation anzeigen.</li>
+                <li><strong>Show module name:</strong> Modulnamen auf der Übersichtsseite anzeigen.</li>
+                <li><strong>Show copyright:</strong> Copyright-Hinweis anzeigen.</li>
+            </ul>
+            <h4>Weitere Einstellungen</h4>
+            <ul>
+                <li><strong>Admin pager:</strong> Anzahl der Einträge pro Seite in den Administrationslisten (Standardwert: 10).</li>
+                <li><strong>Use categories:</strong> Kategorieverwaltung aktivieren oder deaktivieren.</li>
+                <li><strong>Use Publish from/to:</strong> Zeitgesteuerte Veröffentlichung aktivieren oder deaktivieren.</li>
+                <li><strong>Show tab Clone:</strong> Clone-Funktion im Dashboard anzeigen.</li>
+                <li><strong>Show tab Feedback:</strong> Feedback-Bereich im Dashboard anzeigen.</li>
+                <li><strong>Show Sample button:</strong> Schaltflächen für Beispieldaten anzeigen.</li>
+                <li><strong>Maintained by:</strong> URL einer Support- oder Community-Seite.</li>
+                <li><strong>Meta description / Meta keywords:</strong> Metadaten des Moduls.</li>
+            </ul>
+            <div class="warning">
+                Beim Deaktivieren der Kategorieverwaltung werden die Kategorie-Funktionen in Navigation,
+                Administration und Berechtigungsformularen ausgeblendet. Prüfen Sie vor einer Änderung
+                bestehende Inhalte und Berechtigungen.
+            </div>
+        </section>
+
+        <section class="card" id="clone-sample">
+            <h3>Klonen &amp; Beispieldaten</h3>
+            <h4>Modul klonen</h4>
+            <p>
+                Die Clone-Funktion kann – sofern sie in den Moduleinstellungen aktiviert ist – eine
+                eigenständige Kopie des Moduls erstellen. Geben Sie einen gültigen neuen Modulnamen an.
+                Verwenden Sie keine Sonderzeichen und keinen bereits vorhandenen Modulverzeichnis- oder
+                Datenbanktabellennamen.
+            </p>
+            <div class="warning">
+                Für das Erstellen einer Kopie benötigt der Webserver gegebenenfalls Schreibrechte auf
+                das XOOPS-Modulverzeichnis. Ändern Sie Dateirechte nur gezielt und setzen Sie sie nach
+                dem Vorgang wieder auf ein angemessenes Sicherheitsniveau zurück.
+            </div>
+            <h4>Beispieldaten</h4>
+            <p>
+                Wenn die Beispieldaten-Schaltflächen aktiviert sind, können Beispieldaten geladen und
+                vorhandene Beispieldaten gesichert werden. Verwenden Sie diese Funktion vorzugsweise in
+                einer Testinstallation. Prüfen Sie vor dem Laden, welche Datensätze betroffen sind.
+            </p>
+        </section>
+
+        <section class="card" id="troubleshooting">
+            <h3>Fehlerbehebung</h3>
+            <h4>Das Modul ist in der Administration nicht sichtbar</h4>
+            <ul>
+                <li>Prüfen Sie, ob das Modul installiert und aktiviert ist.</li>
+                <li>Kontrollieren Sie, ob das Modulverzeichnis <code>wgarticle</code> heißt.</li>
+                <li>Prüfen Sie die XOOPS-Administrationsrechte.</li>
+                <li>Leeren Sie bei Bedarf den XOOPS-Cache.</li>
+            </ul>
+            <h4>Ein Bild kann nicht hochgeladen werden</h4>
+            <ul>
+                <li>Prüfen Sie die Schreibrechte der Upload-Verzeichnisse.</li>
+                <li>Kontrollieren Sie die erlaubten MIME-Typen und die maximale Dateigröße in den Moduleinstellungen.</li>
+                <li>Prüfen Sie die PHP-Werte <code>upload_max_filesize</code> und <code>post_max_size</code>.</li>
+                <li>Prüfen Sie, ob der Benutzer die erforderliche XOOPS-Upload-Berechtigung besitzt.</li>
+            </ul>
+            <h4>Ein Artikel wird nicht öffentlich angezeigt</h4>
+            <ul>
+                <li>Prüfen Sie, ob der Artikelstatus auf <code>Online</code> gesetzt ist.</li>
+                <li>Wenn die Zeitsteuerung aktiviert ist, kontrollieren Sie Veröffentlichungsbeginn und -ende.</li>
+                <li>Prüfen Sie die globalen und gegebenenfalls kategoriespezifischen Anzeigeberechtigungen.</li>
+                <li>Kontrollieren Sie, ob die Kategorie des Artikels vorhanden und für die Benutzergruppe sichtbar ist.</li>
+            </ul>
+            <h4>Eine Kategorieoption fehlt</h4>
+            <ul>
+                <li>Prüfen Sie die Einstellung <strong>Use categories</strong>.</li>
+                <li>Nach einer Änderung der Moduleinstellungen gegebenenfalls XOOPS-Cache leeren.</li>
+            </ul>
+        </section>
+
+        <section class="card" id="installation">
+            <h3>Installation &amp; Anforderungen</h3>
+            <p>
+                wgArticle ist ein XOOPS-Modul und verwendet den regulären Installations- und
+                Aktualisierungsmechanismus von XOOPS.
+            </p>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>Komponente</th><th>Anforderung</th></tr></thead>
+                    <tbody>
+                    <tr><td>XOOPS</td><td>2.7.3 oder höher</td></tr>
+                    <tr><td>PHP</td><td>8.4 oder höher</td></tr>
+                    <tr><td>XOOPS Admin</td><td>1.2 oder höher</td></tr>
+                    <tr><td>MySQL / MySQLi</td><td>5.7.8 oder höher</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <ol class="steps">
+                <li>Laden Sie das Modul aus dem <a href="https://github.com/XoopsModules/wgarticle" target="_blank" rel="noopener">GitHub-Repository</a> herunter.</li>
+                <li>Entpacken Sie das Archiv und stellen Sie sicher, dass das Verzeichnis <code>wgarticle</code> heißt.</li>
+                <li>Kopieren Sie das Verzeichnis in den Ordner <code>modules</code> Ihrer XOOPS-Installation.</li>
+                <li>Öffnen Sie <strong>Administration → Module</strong> und installieren Sie wgArticle.</li>
+                <li>Prüfen Sie anschließend die Modulkonfiguration und die angezeigten Upload-Verzeichnisse.</li>
+                <li>Richten Sie Berechtigungen ein und legen Sie erste Kategorien und Artikel an.</li>
+            </ol>
+            <div class="warning">
+                <strong>Aktualisierung:</strong> Sichern Sie vor einem Modulupdate die Datenbank und die
+                Moduldateien. Führen Sie Aktualisierungen zuerst in einer Testumgebung durch und verwenden
+                Sie anschließend die reguläre XOOPS-Modulaktualisierung.
+            </div>
+        </section>
+
+        <section class="card" id="support">
+            <h3>Support &amp; Entwicklung</h3>
+            <p>
+                wgArticle wird von <strong>Goffy – Wedega Webdesign Gabor</strong> für das XOOPS-Projekt
+                entwickelt.
+            </p>
+            <p><strong>GitHub-Projekt:</strong>
+                <a href="https://github.com/XoopsModules/wgarticle" target="_blank" rel="noopener">XoopsModules/wgarticle</a>
+            </p>
+            <p><strong>XOOPS-Supportforum:</strong>
+                <a href="https://xoops.org/modules/newbb" target="_blank" rel="noopener">XOOPS Support Forum</a>
+            </p>
+            <p><strong>Website:</strong>
+                <a href="https://xoops.wedega.com" target="_blank" rel="noopener">xoops.wedega.com</a>
+            </p>
+            <p>
+                Fehlerberichte und Verbesserungsvorschläge können über den Issue-Bereich des GitHub-Projekts
+                eingereicht werden.
+            </p>
+        </section>
+
+        <section class="card">
+            <h3>Lizenz</h3>
+            <p>
+                wgArticle wird unter der <strong>GNU General Public License, Version 2.0 oder höher</strong>
+                veröffentlicht.
+            </p>
+            <p>
+                Bitte beachten Sie die Lizenzinformationen im Quellcode und im GitHub-Repository für die
+                vollständigen Lizenzbedingungen.
+            </p>
+        </section>
+
+        <footer class="footer">
+            <p>wgArticle · Artikelverwaltung und Veröffentlichung für XOOPS</p>
+        </footer>
+
+    </div>
 </div>
