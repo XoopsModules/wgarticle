@@ -49,7 +49,7 @@ $modversion = [
     'manual'              => '',
     'manual_file'         => \XOOPS_URL . '/modules/wgarticle/docs/',
     'min_php'             => '8.4',
-    'min_xoops'           => '2.7.4',
+    'min_xoops'           => '2.7.5',
     'min_admin'           => '1.2',
     'min_db'              => ['mysql' => '5.7.8', 'mysqli' => '5.7.8', 'mariadb' => '10.6'],
     'image'               => 'assets/images/logoModule.png',
