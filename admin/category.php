@@ -152,8 +152,14 @@ switch ($op) {
                     if ($maxwidth > 0 && $maxheight > 0) {
                     // Resize image
                         $imgPath = \WGARTICLE_UPLOAD_IMAGE_PATH . '/category/' . $savedFilename;
-                        $resized = (new Common\Resizer())->resize(new Common\ResizeRequest($imgPath, $imgPath, $maxwidth, $maxheight));
-                        if (!$resized->ok) {
+                        // write a new file first, so that a problem cannot damage the uploaded image
+                        $resized = (new Common\Resizer())->resize(new Common\ResizeRequest($imgPath, $imgPath . '.new', $maxwidth, $maxheight));
+                        if ($resized->ok) {
+                            \rename($imgPath . '.new', $imgPath);
+                        } else {
+                            if (\is_file($imgPath . '.new')) {
+                                \unlink($imgPath . '.new');
+                            }
                             $uploaderErrors .= '<br>' . \htmlspecialchars((string)$resized->error, \ENT_QUOTES | \ENT_HTML5);
                         }
                     }
