@@ -188,7 +188,6 @@ switch ($op) {
         if ('' !== (string)$filename) {
             require_once \XOOPS_ROOT_PATH . '/class/uploader.php';
             $uploadFile0 = Request::getArray('xoops_upload_file')[0];
-            $imgMimetype = $artImage['type'];
             $imgNameDef = trim(preg_replace('/[^a-z0-9]+/', '-', mb_strtolower(Request::getString('title'))));
             if ('' === $imgNameDef) {
                 $imgNameDef = 'image';
@@ -204,13 +203,17 @@ switch ($op) {
                     $maxheight = (int)$helper->getConfig('maxheight_image');
                     if ($maxwidth > 0 && $maxheight > 0) {
                     // Resize image
-                        $imgHandler                = new Common\Resizer();
-                        $imgHandler->sourceFile    = \WGARTICLE_UPLOAD_IMAGE_PATH . '/article/' . $savedFilename;
-                        $imgHandler->endFile       = \WGARTICLE_UPLOAD_IMAGE_PATH . '/article/' . $savedFilename;
-                        $imgHandler->imageMimetype = $imgMimetype;
-                        $imgHandler->maxWidth      = $maxwidth;
-                        $imgHandler->maxHeight     = $maxheight;
-                        $result                    = $imgHandler->resizeImage();
+                        $imgPath = \WGARTICLE_UPLOAD_IMAGE_PATH . '/article/' . $savedFilename;
+                        // write a new file first, so that a problem cannot damage the uploaded image
+                        $resized = (new Common\Resizer())->resize(new Common\ResizeRequest($imgPath, $imgPath . '.new', $maxwidth, $maxheight));
+                        if ($resized->ok) {
+                            \rename($imgPath . '.new', $imgPath);
+                        } else {
+                            if (\is_file($imgPath . '.new')) {
+                                \unlink($imgPath . '.new');
+                            }
+                            $uploaderErrors .= '<br>' . \htmlspecialchars((string)$resized->error, \ENT_QUOTES | \ENT_HTML5);
+                        }
                     }
                     $articleObj->setVar('image', $savedFilename);
                 } else {
